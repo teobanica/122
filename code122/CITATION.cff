@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please cite this software if you use the code or reference outputs."
+type: software
+title: "Code and reproducibility for Newton polygons of Fourier matrices of finite abelian groups"
+authors:
+  - family-names: Banica
+    given-names: Teo
+  - family-names: Pineda Montoya
+    given-names: Santiago
+version: "1.0.0"
+doi: "10.5281/zenodo.25605101"
+url: "https://doi.org/10.5281/zenodo.25605101"
+keywords:
+  - Newton polygons
+  - Fourier matrices
+  - finite abelian groups
+  - finite fields
+  - mixed moments
+  - exact enumeration

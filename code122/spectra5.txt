@@ -1,0 +1,7 @@
+q 8 inverse samples 128 deficits [0] P1 P2-in P2-out 64 64 0
+q 8 shuffled samples 128 deficits [1] P1 P2-in P2-out 0 0 0
+q 16 inverse samples 80 deficits [0] P1 P2-in P2-out 47 33 0
+q 16 shuffled samples 80 deficits [1] P1 P2-in P2-out 0 0 0
+q 32 inverse samples 18 deficits [0, 0] P1 P2-in P2-out 10 0 0
+q 32 interchange-1-2 samples 28 deficits [0, 1] P1 P2-in P2-out 0 4 0
+q 32 shuffled samples 18 deficits [1, 2] P1 P2-in P2-out 0 0 0

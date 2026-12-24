@@ -1,0 +1,33 @@
+orbit 0 1 2 3 4 5 6 multiplicity=1 phases=0
+p=7 permutations=1 orbits=1 T_nonzero=0
+orbit 0 1 2 3 4 5 6 7 8 9 10 multiplicity=1 phases=0
+orbit 0 1 2 8 10 6 4 9 7 3 5 multiplicity=11 phases=0
+orbit 0 1 2 9 6 10 5 8 3 7 4 multiplicity=11 phases=0
+p=11 permutations=23 orbits=3 T_nonzero=0
+orbit 0 1 2 3 4 5 6 7 8 9 10 11 12 multiplicity=1 phases=0
+orbit 0 1 2 3 4 5 6 12 8 10 9 11 7 multiplicity=39 phases=0
+orbit 0 1 2 3 4 7 11 8 5 12 9 6 10 multiplicity=78 phases=0
+orbit 0 1 2 3 4 8 7 12 6 11 5 10 9 multiplicity=78 phases=16914992230656
+orbit 0 1 2 3 4 8 11 5 7 10 12 6 9 multiplicity=78 phases=0
+orbit 0 1 2 3 4 10 8 6 5 12 11 9 7 multiplicity=78 phases=16914992230656
+orbit 0 1 2 3 4 12 9 11 10 7 6 8 5 multiplicity=78 phases=16914992230656
+orbit 0 1 2 3 4 12 10 9 11 6 8 7 5 multiplicity=78 phases=16914992230656
+orbit 0 1 2 3 5 9 4 7 6 12 11 10 8 multiplicity=156 phases=15613838982144
+orbit 0 1 2 3 5 11 12 9 7 6 8 10 4 multiplicity=156 phases=15613838982144
+orbit 0 1 2 3 5 12 7 6 8 10 9 4 11 multiplicity=78 phases=0
+orbit 0 1 2 3 9 12 6 5 8 11 10 4 7 multiplicity=26 phases=0
+orbit 0 1 2 3 11 4 7 6 8 10 9 12 5 multiplicity=78 phases=0
+orbit 0 1 2 3 12 11 6 9 8 7 10 5 4 multiplicity=13 phases=0
+orbit 0 1 2 4 3 5 9 12 10 6 8 11 7 multiplicity=52 phases=18324574916544
+orbit 0 1 2 4 7 8 12 11 3 6 9 10 5 multiplicity=156 phases=15613838982144
+orbit 0 1 2 4 8 9 10 3 12 5 6 7 11 multiplicity=78 phases=16914992230656
+orbit 0 1 2 4 8 10 11 12 3 7 6 5 9 multiplicity=78 phases=16914992230656
+orbit 0 1 2 4 9 10 11 6 3 5 12 8 7 multiplicity=156 phases=15613838982144
+orbit 0 1 2 4 10 3 7 12 6 5 9 11 8 multiplicity=156 phases=15613838982144
+orbit 0 1 2 4 12 8 10 6 9 5 7 3 11 multiplicity=78 phases=16914992230656
+orbit 0 1 2 5 7 6 3 11 4 12 9 8 10 multiplicity=78 phases=16914992230656
+orbit 0 1 2 5 9 10 11 4 3 8 6 12 7 multiplicity=156 phases=15613838982144
+orbit 0 1 2 5 10 12 3 4 8 11 6 9 7 multiplicity=156 phases=15613838982144
+orbit 0 1 2 6 4 10 7 11 12 3 9 5 8 multiplicity=156 phases=15613838982144
+orbit 0 1 2 7 10 11 6 3 12 9 4 5 8 multiplicity=13 phases=0
+p=13 permutations=2328 orbits=26 T_nonzero=4835049039179633664

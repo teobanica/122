@@ -1,0 +1,7 @@
+prime 5 profiles 2 permutations 6
+prime 7 profiles 4 permutations 120
+P2 T=0 63530460 T!=0 0 combined 63530460
+prime 11 profiles 41 permutations 362880
+P2 T=0 64138838079822000 T!=0 0 combined 64138838079822000
+prime 13 profiles 158 permutations 39916800
+P2 T=0 7466201917706884401504 T!=0 4835049039179633664 combined 7471036966746064035168

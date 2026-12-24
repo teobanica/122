@@ -1,0 +1,1 @@
+456 exact residue checks passed using Newton identities in the integral cyclic group algebra.

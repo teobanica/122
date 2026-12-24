@@ -1,0 +1,12 @@
+q = 8, all 645120 cases with sigma(0) = tau(0) = 0
+  T = 0, P1 = 0, P2 = 86016
+  T = 1, P1 = 86016, P2 = 86016
+q = 32, inversion and 20 swaps, 12 sampled phases each
+  inversion, P1 = 6, P2 = 0, other = 6
+  swaps, P1 = 0, P2 = 63, other = 177
+q = 9, 180 samples, P1 = 64, P2 = 45, other = 71
+q = 27, 150 samples, P1 = 30, P2 = 13, other = 107
+q = 25, 150 samples, P1 = 52, P2 = 14, other = 84
+q = 11, 160 samples, P1 = 99, P2 = 7, other = 54
+q = 13, 160 samples, P1 = 96, P2 = 6, other = 58
+All checks passed.

@@ -1,0 +1,1787 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[expansion=false]{microtype}
+\definecolor{citeblue}{RGB}{0,62,168}
+\definecolor{linkred}{RGB}{168,24,36}
+\definecolor{urlgreen}{RGB}{0,104,74}
+\usepackage[colorlinks=true,citecolor=citeblue,linkcolor=linkred,urlcolor=urlgreen,bookmarksnumbered=true,pdflang={en},pdftitle={Newton polygons of Fourier matrices of finite abelian groups},pdfauthor={Teo Banica and Santiago Pineda Montoya}]{hyperref}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{introtheorem}{Theorem}
+\renewcommand{\theintrotheorem}{\Alph{introtheorem}}
+\theoremstyle{remark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\setlength{\parskip}{1pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\setcounter{tocdepth}{1}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+
+\title{Newton polygons of Fourier matrices of finite abelian groups}
+\author{\normalsize\MakeUppercase{Teo Banica and Santiago Pineda Montoya}}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We study the Newton polygons of the Fourier matrix of a finite abelian group, allowing column permutations and phases of order dividing the exponent. One choice attains the Hodge polygon simultaneously at every prime precisely when the group has order divisible by at least two distinct primes. For a $p$-group we determine the greatest common convex lower bound and give a mixed moment test for its attainment. Every integer abscissa can be reached separately, but simultaneous attainment fails for cyclic groups of order $2^a$ with $a\ge3$. For $\Z_8$ we find two incomparable minimal polygons and count both. For elementary abelian groups we obtain two sharp bounds, phase counts and probability estimates for a growing interval of slopes.
+\end{abstract}
+\begingroup
+\color{linkred}\hypersetup{linkcolor=linkred}
+\setlength{\parskip}{0pt}
+\renewcommand{\addvspace}[1]{}
+\tableofcontents
+\endgroup
+
+\section*{Introduction}
+\phantomsection\addcontentsline{toc}{section}{Introduction}
+
+What happens to the eigenvalues of a Fourier matrix when we permute its columns and multiply them by roots of unity? Their complex absolute values all stay the same. Their $p$-adic absolute values can change considerably. For instance, at order $7$ we get exactly $14$ lists of valuations, using $7$th roots of unity. At order $8$ there is already a question about the group. Which of the following matrices are we starting with?
+\[
+              F_8,\qquad F_4\otimes F_2,\qquad F_2\otimes F_2\otimes F_2.
+\]
+For $\Z_4\times\Z_2$ and $\Z_2^3$ there is a least Newton polygon. For $\Z_8$ there are two minimal polygons, and they cross.
+
+The problem comes from the arithmetic study of complex Hadamard matrices in \cite{ct}. Let $G$ be a finite abelian group of order $N>1$ and exponent $e$. We consider the matrices
+\[
+             H=F_GPD,\qquad D_{yy}\in\mu_e,\quad D_{00}=1,
+\]
+where $F_G$ is the unnormalized character table of $G$, $P$ permutes the columns, $D$ is diagonal and $\mu_e$ denotes the group of $e$th roots of unity. At a prime ideal of $\Q(\zeta_e)$ above $p\mid N$ we have two polygons. Both start at the origin. Their slopes, in increasing order, are the valuations of the Smith factors for the Hodge polygon, and of the eigenvalues for the Newton polygon.
+
+By \cite[Proposition 4.2]{ct}, the Hodge polygon stays fixed and the Newton polygon lies on or above it. Let us first ask when we can have equality.
+
+\begin{introtheorem}\label{intro:all}
+For a nontrivial finite abelian group $G$ there exists a single matrix $F_GPD$, with phases of order dividing $\exp(G)$, attaining the Hodge polygon at all prime ideals over the primes dividing $\#G$ if and only if $\#G$ has at least $2$ distinct prime divisors.
+\end{introtheorem}
+
+For instance, on $\Z_2\times\Z_3$ one can use a third root of unity on $\Z_2$ and signs on $\Z_3$. There is no such exchange of phases in prime power order. In that case all entries reduce to $1$, so there is no eigenvalue of valuation zero.
+
+Suppose then that $G$ is a $p$-group of exponent $p^a$. Normalize the valuation by $w(\zeta_{p^a}-1)=1$ and write $h(k)$ for the Hodge height at $k$. Keep both endpoints and raise all the other integer heights by one unit. Denote by $P_1(G)$ the lower convex hull of these points.
+
+\begin{introtheorem}\label{intro:p}
+For every nontrivial finite abelian $p$-group $G$, the greatest convex lower bound for the Newton polygons of $F_GPD$ is $P_1(G)$. For each integer $0\le k\le N$ there is a choice of $P,D$ attaining this bound at $k$. For $G=\Z_{2^a}$ with $a\ge3$ no choice attains it everywhere.
+\end{introtheorem}
+
+For $G=\Z_p$ with $p$ odd, the lower bound is due to \cite[Theorem~5.3]{ct}. Here we prove sharpness at each integer abscissa for all finite abelian $p$-groups. For each permutation, mixed moment determinants tell us whether all vertices can be attained at once and give the number of phase choices. For $\Z_{2^a}$ with $a\ge3$ the last two tests impose incompatible cycle conditions.
+
+\begin{introtheorem}\label{intro:eight}
+For $G=\Z_8$ and $w(\zeta_8-1)=1$, the two minimal Newton polygons have slopes
+\[
+ \begin{array}{c}
+ (1,1,3,6,6,9,11,11),\\
+ (1,1,7/2,7/2,17/2,17/2,11,11).
+ \end{array}
+\]
+Each occurs for $2^{33}$ of the $8!\,8^7$ normalized matrices.
+\end{introtheorem}
+
+The obstruction disappears on taking the direct product of this group with itself. We give an explicit permutation on the $64$ points. In this example the whole tensor product must be considered when choosing the permutation.
+
+Let us now turn to elementary abelian groups. Here all the digits have weight $1$, the filtration is by ordinary degree and the lower bound is attained. In prime order the results take the following form. Put $p=2m+1\ge5$, $\zeta=\exp(2\pi i/p)$ and
+\[
+ H_{ij}=\zeta^{\,i\sigma(j)+\tau(j)},\qquad i,j\in\F_p,
+\]
+where $\sigma$ is a permutation of $\F_p$ and $\tau:\F_p\to\F_p$ satisfies $\tau(0)=0$. Write
+\[
+ T=\sum_j\tau(j),\qquad
+ B_r=\left(\sum_j\sigma(j)^a j^b\right)_{1\le a,b\le r},
+ \qquad \delta_r=\det B_r.
+\]
+The lower bound $P_1$ has first $m$ slopes $1,1,2,\ldots,m-1$, stopping after $m$ entries. On the hyperplane $T=0$, or equivalently when the product of the column phases is $1$, there is a second bound $P_2$. For $p\ge7$ its first $m$ slopes are $1,2,2,3,\ldots,m-1$, again stopping after $m$ entries. In both cases the middle slope is $m$ and opposite slopes add up to $2m$.
+
+\begin{introtheorem}\label{n:thA}
+For $p=2m+1\ge5$ the Newton polygon is $P_1$ precisely when $T\delta_1\ldots\delta_{m-1}\ne0$. At $p\ge7$ the Newton polygon lies on or above $P_2$ whenever $T=0$. If all the determinants are nonzero, the numbers of phases giving $P_1$ and giving $P_2$ on $T=0$ are
+\[
+ (p-1)p^{p-2},\qquad (p-1)p^4(p^2-p+1)^{m-3}
+\]
+respectively, for $p\ge7$.
+\end{introtheorem}
+
+Inversion fixing zero gives $B_r=-I_r$ throughout this range. We will also count the phases giving $P_2$ for arbitrary permutations. At $13$ the polygon $P_2$ occurs even outside the phase hyperplane.
+
+Next, choose $\sigma,\tau$ uniformly and independently. The first slopes are governed by a matrix whose law is close to the uniform law on matrices over $\F_p$.
+
+\begin{introtheorem}\label{n:thC}
+Fix $0<c<1/\sqrt2$. For $p=2m+1$ tending to infinity and
+\[
+ 1\le R\le \min\left(m-1,c\sqrt{p\log\log p/\log p}\right),
+\]
+the probability that the first $R+1$ slopes agree with $P_1$ is
+\[
+              (1-1/p)^{R+1}+O_{A,c}(p^{-A})
+\]
+uniformly in $R$, for every $A>0$. The agreement holds simultaneously at the other end of the polygon.
+\end{introtheorem}
+
+For $R=1$ the first moment is the spread of a permutation modulo $p$ studied by Graham and Lehmer \cite{n:GL}. The general case involves the permanents of a whole family of matrices. There is also a connection with the prescribed coefficients of permutation polynomials.
+
+To see where the first two bounds sit among the other polygons, we have computed the full distribution in the first case left open by \cite{ct}.
+
+\begin{introtheorem}\label{n:thD}
+For $p=7$ the $7!\,7^6=592\,950\,960$ normalized matrices give exactly $14$ Newton polygons. Among them $355\,770\,576$ give $P_1$, $63\,530\,460$ give $P_2$ and $5\,586$ give the straight polygon.
+\end{introtheorem}
+
+In particular the least polygon accounts for exactly $60\%$ of the matrices. There are two polygons strictly between $P_1$ and $P_2$. Thus the qualification concerning the product of the phases in Theorem~\ref{n:thA} matters.
+
+Finally let $p$ be any prime, $q=p^f$, $t=f(p-1)\ge3$. Take
+\[
+ H_{xy}=\zeta^{x\cdot\sigma(y)+\tau(y)},\qquad x,y\in\F_p^f,
+\]
+with $\sigma$ a permutation and $\tau$ an $\F_p$-valued function vanishing at $0$. As before $T=\sum_y\tau(y)$. The degrees of the reduced monomials now occur with multiplicities $l_j$ given by
+\[
+             \sum_{j=0}^t l_j z^j=(1+z+\cdots+z^{p-1})^f.
+\]
+We have the following extension of the two bounds.
+
+\begin{introtheorem}\label{n:thE}
+For $q=p^f$ and $t\ge3$, form a list with $l_j$ copies of $j$ for $0\le j\le t$. Replace $0,t$ by $1,t-1$ and sort. The resulting slopes give the sharp lower polygon $P_1(q)$. On $T=0$ one obtains the sharp lower polygon $P_2(q)$ by changing one more pair $1,t-1$ to $2,t-2$ for $t\ge4$, or to $3/2,3/2$ for $t=3$, and sorting again.
+\end{introtheorem}
+
+The role of inversion here is quite interesting. In characteristic $2$, for odd $f\ge5$, inversion gives the first bound but misses the second one on $T=0$. Interchanging two of its values remedies this. We also obtain a probability law for the initial slopes in terms of invertibility probabilities for random matrices of sizes $l_1,\ldots,l_r$.
+
+The paper is organized as follows. In Sections 1--2 we compute the Smith factors and discuss equality of the two polygons. In Sections 3--4 we study $p$-groups, with particular attention to cyclic $2$-groups. Sections 5--8 deal with prime order, including phase counts, random permutations and the census at $7$. In Sections 9--11 we pass to finite fields and return to order $8$. We study the distribution of the initial slopes in Section 12 and end with some questions.
+
+\medskip
+\noindent\textit{Acknowledgments.} OpenAI ChatGPT and Codex assisted with the mathematical exploration, the proofs, the computer programs and the preparation of this manuscript.
+
+\section{Fourier matrices and their polygons}\label{general}
+
+The Fourier transform of a finite abelian group uses all its characters. When taking eigenvalues we need an identification of the group with its dual. Since we allow all column permutations we can use any such identification. We use the usual symmetric pairing in cyclic coordinates. We denote the cyclic group of order $N$ by $\Z_N$ and write $a=b\ (c)$ for congruence modulo $c$.
+
+\begin{definition}
+For a finite abelian group $G=\Z_{n_1}\times\cdots\times\Z_{n_s}$ write
+\[
+ F_G=F_{n_1}\otimes\cdots\otimes F_{n_s},\qquad
+ (F_n)_{ij}=\zeta_n^{ij},\qquad \zeta_n=e^{2\pi i/n}.
+\]
+We consider the family $H=F_GPD$ with $P\xi_y=\xi_{\sigma(y)}$ for a permutation $\sigma$ of $G$ and $D\xi_y=d_y\xi_y$ for $d_y\in\mu_e$, where $e=\exp(G)$ and $(\xi_y)$ is the standard basis. We call the choice normalized when $d_0=1$.
+\end{definition}
+
+Put $N=\#G$. Each $H$ is a complex Hadamard matrix, meaning that its entries are on the unit circle and $HH^*=NI$. Multiplication by a common phase in $\mu_e$ leaves the valuations of the eigenvalues unchanged. There are exactly $N!\,e^{N-1}$ normalized matrices, since row zero gives all phases and the columns of $F_G$ are distinct. A change of cyclic coordinates conjugates the matrix by a permutation, up to a change in the choice of column labeling.
+
+We recall the conventions of \cite{ct}. Fix a prime ideal over $p\mid N$ in $\Q(\zeta_e)$ and extend the valuation $v$, normalized by $v(p)=1$, to a splitting field. We set $v(0)=+\infty$.
+
+\begin{definition}
+The Hodge and Newton polygons start at $(0,0)$ and have as slopes, respectively,
+\[
+ v(s_1),\ldots,v(s_N),\qquad v(\lambda_1),\ldots,v(\lambda_N),
+\]
+arranged in increasing order and counted with multiplicities. Here the $s_i$ are the Smith factors over the local ring and the $\lambda_i$ are the eigenvalues of $H$.
+\end{definition}
+
+Writing $\det(I-zH)=\sum_k(-1)^k e_k z^k$, the Newton polygon is the lower convex hull of the points $(k,v(e_k))$, omitting the zero coefficients. Indeed every term in $e_k$ has valuation at least the sum of the $k$ smallest eigenvalue valuations. At a strict jump after the $k$th slope just one term has this minimum. This also explains why cancellation at an intermediate coefficient need not affect the polygon.
+
+\begin{proposition}\label{basic}
+The Hodge polygon of $H$ is that of $F_G$, and the Newton polygon lies on or above it with the same endpoints. For a tensor product $H_1\otimes H_2$ the slopes of either kind are the pairwise sums
+\[
+                     a_i+b_j,\qquad 1\le i\le N_1,\quad 1\le j\le N_2,
+\]
+where $a_i,b_j$ are the corresponding slopes of the factors for the restrictions of the same valuation.
+\end{proposition}
+\begin{proof}
+The matrices $P,D$ are invertible over the local ring. In a Smith decomposition $H=L\Delta U$ the outside factors are invertible over this ring. By Cauchy--Binet every minor of order $k$ has valuation at least the sum of the $k$ smallest diagonal valuations of $\Delta$. This applies to the sum $e_k$ of the principal minors, with equality at $N$, as in \cite[Proposition 4.2]{ct}.
+
+Tensoring the Smith decompositions multiplies their diagonal entries in pairs. Triangularizing each matrix over a splitting field gives the same assertion for the eigenvalues. Taking valuations proves both formulas.
+\end{proof}
+
+Equivalently, if we put mass $1/N$ at each slope, the two probability measures associated to a tensor product are obtained by ordinary convolution of the respective measures. The formula determines the Hodge polygon for arbitrary $P,D$. For the Newton polygon it applies directly when the choices themselves factor.
+
+Let us compute the Smith factors for $\Z_n$. The Gaussian binomial method for this matrix appears in the work of K\"unzer and Weber \cite{kw} on the cyclic Wedderburn embedding. We give a counting proof in order to keep track of the two triangular matrices, which are important for the permutations.
+
+\begin{lemma}\label{pascal}
+For $w=\zeta_n$ we have $F_n=L\Delta L^t$, where
+\[
+ L_{ik}=\genfrac{[}{]}{0pt}{}{i}{k}_w,\qquad
+ \Delta_{kk}=w^{k(k-1)/2}\prod_{j=1}^k(w^j-1),\qquad 0\le i,k<n.
+\]
+Here the brackets denote the Gaussian binomial polynomials and $\Delta$ is diagonal.
+\end{lemma}
+\begin{proof}
+For a prime power $Q$, the number of $k$-dimensional subspaces in dimension $i$ is
+\[
+ \genfrac{[}{]}{0pt}{}{i}{k}_Q=\prod_{s=0}^{k-1}\frac{Q^i-Q^s}{Q^k-Q^s}
+\]
+for $0\le k\le i$, by counting ordered independent vectors. Take the value zero for $k>i$. These are polynomials with integer coefficients, by the recurrence
+\[
+ \genfrac{[}{]}{0pt}{}{i}{k}_Q=\genfrac{[}{]}{0pt}{}{i-1}{k-1}_Q+Q^k\genfrac{[}{]}{0pt}{}{i-1}{k}_Q
+\]
+for $1\le k\le i$, with first column constant equal to $1$. Count the $i$ by $j$ matrices over $\F_Q$ according to rank. Choose the image and kernel of the corresponding map, then the isomorphism of the quotient onto the image. This gives
+\[
+ Q^{ij}=\sum_{k=0}^{\min(i,j)}\genfrac{[}{]}{0pt}{}{i}{k}_Q\genfrac{[}{]}{0pt}{}{j}{k}_Q
+                      \prod_{s=0}^{k-1}(Q^k-Q^s).
+\]
+The identity holds as a polynomial, so we can substitute $Q=w$. Factoring out the powers of $w$ in the last product gives the formula.
+\end{proof}
+
+The outside matrices have diagonal entries $1$. Thus this calculation gives the following rule for all groups.
+
+\begin{proposition}\label{hodge}
+At a prime above $p$, the Hodge slopes for $\Z_{p^b}$ are
+\[
+             \frac1{\varphi(p^b)}\sum_{j=1}^k p^{v_p(j)},
+                   \qquad 0\le k<p^b,
+\]
+with empty sum zero. For a direct product take all sums of the slopes of the $p$-primary cyclic factors, each repeated as many times as the order of the prime-to-$p$ part.
+\end{proposition}
+\begin{proof}
+For $c\ge1$ the polynomial $\Phi_{p^c}(1+X)$ is Eisenstein at $p$, so $v(\zeta_{p^c}-1)=1/\varphi(p^c)$. The order of $\zeta_{p^b}^j$ is $p^{b-v_p(j)}$. Lemma~\ref{pascal} gives the stated values in strictly increasing order. When $p\nmid n$, the inverse of $F_n$ is integral at the chosen prime since it is $F_n^*/n$. Apply Proposition~\ref{basic}.
+\end{proof}
+
+For example, at $2$ we obtain
+\[
+ \begin{array}{c|c}
+  \text{Matrix}&\text{Hodge slopes}\\ \hline
+  F_2\otimes F_2&0,1,1,2\\
+  F_4&0,1/2,3/2,2
+ \end{array}
+\]
+in the normalization $v(2)=1$. We will come back to this distinction in Section~\ref{cyc2}.
+
+\section{Attaining the Hodge polygon}\label{mixed}
+
+The same decomposition that computes the Hodge polygon gives a convenient way to test equality. Moving the first factor to the right by similarity gives
+\[
+ L^{-1}HL=\Delta W,\qquad W=L^tPDL,\qquad
+ e_k=\sum_{\#S=k}\left(\prod_{j\in S}\Delta_{jj}\right)\det W_{S,S}.
+\]
+This holds also for tensor products of cyclic Fourier matrices, using the tensor products of $L$ and $\Delta$, even when $P,D$ mix the factors.
+
+\begin{lemma}\label{test}
+Order the indices so that $v(\Delta_{jj})$ increases weakly. Then the Newton and Hodge polygons coincide precisely when the leading $k$ by $k$ block of $W$ is invertible modulo the prime at every strict jump after index $k$ in the list of slopes, counted from $1$.
+\end{lemma}
+\begin{proof}
+At such a jump the first $k$ indices form the unique set of minimum weight in the expansion of $e_k$. Contact with the Hodge polygon at this vertex is therefore equivalent to the determinant being a unit. The endpoints agree, so contact at the strict vertices suffices by convexity.
+\end{proof}
+
+For $\Z_{p^b}$ we have $L_{ik}=\binom ik\ (\zeta_{p^b}-1)$, since the Gaussian binomial at $1$ is $\binom ik$. Write $i=\sum i_jp^j$, $k=\sum k_jp^j$. The identity
+\[
+          (1+X)^i=\prod_{j=0}^{b-1}(1+X^{p^j})^{i_j}
+                      \qquad\text{over }\F_p
+\]
+gives Lucas' formula $\binom ik=\prod_j\binom{i_j}{k_j}$ in $\F_p$. Thus the reduction of $L$ is a tensor power of the ordinary Pascal matrix of order $p$.
+
+\begin{proposition}\label{externalphase}
+For the factor $\Z_{p^b}$ choose a root of unity $\alpha\ne1$ of order prime to $p$. Permute the base $p$ digits by inversion in $\F_p$, fixing zero, independently in each position. Give column $y$ the phase
+\[
+                   d_y=\alpha^{\#\{j:y_j=0\}}.
+\]
+This matrix attains the Hodge polygon at every prime above $p$ in the field containing the entries and $\alpha$.
+\end{proposition}
+\begin{proof}
+In the residue field the image of $\alpha$ is different from $1$, since the sum of its powers over a full period is zero and the period is prime to $p$. By Lucas' formula the reduction of $W$ is a tensor power of the matrix for one digit.
+
+On that digit replace the binomial functions by powers, a triangular change preserving the spans of the initial columns. With $\iota$ denoting inversion fixing zero, the pairing in these bases has entries
+\[
+          \sum_{x\in\F_p}\iota(x)^u x^v\alpha^{\mathbf1_{x=0}},
+                 \qquad 0\le u,v<p,
+\]
+with $0^0=1$ and $\alpha$ now read in the residue field. For $0\le u,v\le p-2$ the only nonzero entries are the diagonal ones, namely $\alpha-1$ followed by $p-2$ copies of $-1$. Indeed the sum off zero is the sum of $x^{v-u}$. The full matrix is invertible as a product of invertible matrices. This proves nonvanishing of every leading principal minor, including for $p=2$.
+
+Consequently the one-digit matrix in the binomial bases admits a lower times upper triangular decomposition with all pivots nonzero. The tensor products of these triangular factors remain triangular in the ordinary digit order, most significant digit first. This order is the order of the cyclic Smith slopes by Proposition~\ref{hodge}. Lemma~\ref{test} finishes the proof.
+\end{proof}
+
+The extra phases can be supplied by another direct factor of the group. This proves the first assertion of the paper.
+
+\begin{theorem}\label{simultaneous}
+For $N=\#G>1$ one can attain all the Hodge polygons simultaneously with phases in $\mu_{\exp(G)}$ if and only if $N$ has at least $2$ distinct prime divisors.
+\end{theorem}
+\begin{proof}
+Decompose $G$ into cyclic groups of prime power order. For each factor $\Z_{p^b}$ choose a prime $\ell\ne p$ dividing $N$ and use $\alpha=\zeta_\ell$ in Proposition~\ref{externalphase}. Tensor these choices and divide out the phase of column zero. All phases belong to $\mu_{\exp(G)}$.
+
+At any prime over $p$ each factor of $p$-power order has the required equality. Every other factor and its inverse are integral there, so all its slopes of either kind are zero. The tensor product rule now gives equality at that prime. The choices were made once for all primes.
+
+Conversely, for a $p$-group every entry reduces to $1$. The all-ones matrix has rank $1$ and square zero over $\F_p$. Thus there is exactly one zero Hodge slope but no zero Newton slope. This proves Theorem~\ref{intro:all}.
+\end{proof}
+
+For instance, take
+\[
+ H=\left(F_2\begin{pmatrix}1&0\\0&\zeta_3\end{pmatrix}\right)
+   \otimes
+   \left(F_3\begin{pmatrix}1&0&0\\0&-1&0\\0&0&-1\end{pmatrix}\right).
+\]
+These are the normalized one-digit choices with $\alpha=\zeta_3^{-1}$ and $-1$, respectively. At $2$ the common slopes are $0,0,0,1,1,1$ and at $3$ they are $0,0,1/2,1/2,1,1$, in the normalization $v(p)=1$. This example needs no column permutation.
+
+\section{The lower bound for a p-group}\label{pure}
+
+Let us now take a nontrivial $p$-group and write
+\[
+ G=\prod_{\ell=1}^s\Z_{p^{b_\ell}},\qquad
+ a=\max_\ell b_\ell,\qquad N=\#G,\qquad
+ \zeta=\zeta_{p^a},\qquad \pi=\zeta-1.
+\]
+We use the integral normalization $w(\pi)=1$. There is just one prime above $p$, the residue field is $\F_p$, and
+\[
+        w(p)=\varphi(p^a),\qquad t=w(N)=\varphi(p^a)\sum_\ell b_\ell .
+\]
+Write $d_y=\zeta^{\tau(y)}$ with $\tau(0)=0$ and let $T=\sum_y\tau(y)$ in $\F_p$. Thus we take the sum of the exponents modulo $p$, even when the phases have larger order.
+
+We have a useful symmetry. Indeed $H^{-1}=H^*/N$, and the valuation is invariant under complex conjugation. Taking elementary symmetric functions and using $\det H\,\overline{\det H}=N^N$ gives
+\[
+ e_{N-k}=\det H\,N^{-k}\overline{e_k},\qquad
+ w(e_{N-k})=w(e_k)+(N-2k)t/2 .
+\]
+In particular opposite Newton slopes add up to $t$.
+
+We index the diagonal of $\Delta$ in Section~\ref{mixed} by the elements $r$ of $G$. Use the representatives $0\le r_\ell<p^{b_\ell}$ and write $r_\ell=\sum_j r_{\ell j}p^j$. The following computation explains which degrees to use in place of ordinary polynomial degrees.
+
+\begin{lemma}\label{weights}
+The weight $d(r)=w(\Delta_{rr})$ is given by
+\[
+ d(r)=\sum_\ell p^{a-b_\ell}\sum_{u=1}^{r_\ell}p^{v_p(u)}
+     =\sum_{\ell,j}p^{a-b_\ell}c_j r_{\ell j},\qquad
+ c_0=1,\quad c_j=p^j+j(p-1)p^{j-1}\quad(j\ge1).
+\]
+Replacing each digit by its complement in $p-1$ replaces $d(r)$ by $t-d(r)$.
+\end{lemma}
+\begin{proof}
+The first equality follows from Proposition~\ref{hodge}. Using $p^{v_p(u)}=\sum_{p^i\mid u}\varphi(p^i)$ gives
+\[
+       \sum_{u=1}^r p^{v_p(u)}
+       =\sum_{i\ge0}\varphi(p^i)\left[\frac r{p^i}\right].
+\]
+The coefficient of digit $j$ is $\sum_{i=0}^j\varphi(p^i)p^{j-i}=c_j$. For $r=p^b-1$ the sum on the left is $b\varphi(p^b)$, by grouping the terms according to $v_p(u)$. Thus the index with all digits $p-1$ has weight $t$, proving the last assertion by linearity.
+\end{proof}
+
+Denote this last index by $\omega$. The smallest and largest weights $0,t$ occur once each. There is a digit of weight $1$, coming from any factor of order $p^a$. In the reduced Pascal matrix of Section~\ref{mixed} the column indexed by $r$ is the function
+\[
+       \psi_r(x)=\prod_{\ell,j}\binom{x_{\ell j}}{r_{\ell j}}
+                           \quad\text{over }\F_p.
+\]
+A set of indices closed under decreasing digits gives the same span for these functions as for the monomials with the same indices, by triangularity. Removing the constant from both lists preserves this assertion, since every nonconstant binomial in the list vanishes at zero.
+
+Two observations will be used repeatedly. We have
+\[
+ \sum_x\psi_r(x)=0\quad(r\ne\omega),\qquad
+ \sum_x\psi_r(x)\psi_s(x)=0\quad(d(r)+d(s)<t).
+\]
+Indeed in either sum some digit has degree less than $p-1$. Summing first over this digit gives zero. In particular
+\[
+             W_{rs}=\sum_y\psi_r(\sigma(y))\psi_s(y)\ (\pi)
+\]
+has row and column zero vanishing modulo $\pi$, apart from the entries involving $\omega$.
+
+\begin{definition}
+Let $h(k)$ be the sum of the $k$ smallest weights, counted with multiplicity. We denote by $P_1(G)$ the lower convex hull of
+\[
+           (0,0),\qquad (k,h(k)+1)\quad(0<k<N),\qquad (N,Nt/2).
+\]
+For a positive weight $d<t/2$ put $I_d=\{r:d(r)\le d\}$, $K_d=\# I_d$ and define
+\[
+        B_d(\sigma)=
+         \left(\sum_y\psi_r(\sigma(y))\psi_s(y)\right)_{r,s\in I_d\setminus\{0\}} .
+\]
+We take only weights occurring in the list of Lemma~\ref{weights}.
+\end{definition}
+
+Thus the matrices $B_d$ grow by whole blocks when the weights have multiplicities. At such a block boundary a single term in the minor expansion suffices.
+
+\begin{theorem}\label{groupcriterion}
+Every Newton polygon in the family lies on or above $P_1(G)$. For $t\le2$ all are straight. For $t\ge3$ the Newton polygon equals $P_1(G)$ if and only if
+\[
+                  T\prod_{0<d<t/2}\det B_d(\sigma)\ne0
+                     \qquad\text{in }\F_p .
+\]
+In particular for a permutation passing the determinant tests there are exactly $(1-1/p)(p^a)^{N-1}$ normalized choices of phases giving equality.
+\end{theorem}
+\begin{proof}
+For $0<k<N$ every set of $k$ indices of minimum weight contains $0$ and omits $\omega$. Its determinant in the expansion of Section~\ref{mixed} is divisible by $\pi$. All other sets have weight at least $h(k)+1$. This gives the bound.
+
+For $t=1,2$ the lower hull is the chord between the endpoints, so equality follows by convexity. For $t\ge3$ the heights defining $P_1(G)$ are already convex. The effect on the slopes is simply to change $0,t$ to $1,t-1$. The strict vertices up to and including the midpoint occur at the $K_d$ above.
+
+Fix one such $d$. The unique minimum set is $I_d$. Any other set of weight $h(K_d)+1$ must still contain $0$, since the next weight is at least $2$. Its largest weight is at most $d+1<t$, so its determinant vanishes modulo $\pi$. For $I_d$, terms moving index zero in the determinant contain two entries divisible by $\pi$. Moreover
+\[
+        W_{00}=\sum_y\zeta^{\tau(y)}=\pi T\ (\pi^2),
+\]
+since $w(N)=t\ge3$. Consequently
+\[
+       \frac{e_{K_d}}{\pi\prod_{r\in I_d}\Delta_{rr}}
+                      =T\det B_d(\sigma)\ (\pi) .
+\]
+Contact at a strict vertex requires exactly this residue to be nonzero. Reflection gives the remaining vertices. Finally, varying one exponent at a nonzero index makes $T$ uniform on $\F_p$.
+\end{proof}
+
+There is a distinction between reaching the vertices one at a time and reaching all of them at once. For the first problem we can even prescribe an abscissa in the interior of a segment.
+
+\begin{theorem}\label{pointwise}
+For any normalized phases with $T\ne0$ and any integer $0\le k\le N$ there exists a permutation whose Newton polygon agrees with $P_1(G)$ at $k$. Thus $P_1(G)$ is the greatest convex lower bound common to the family.
+\end{theorem}
+\begin{proof}
+Take $t\ge3$. First suppose that $k\ge1$ and the $k$th smallest weight is $d<t/2$. Choose a set $S$ of $k$ indices of minimum total weight. Since the digit weights are positive, $S$ is closed under decreasing digits, even when we have taken only part of the last layer. Regard $S$ now as a set of points of $G$. Let $\sigma$ be a single cycle on $S$, fixing the complement.
+
+For any minimum set $S'$ put $V=(\psi_r(x))_{x\in S,r\in S'}$. In the formula for $W$ modulo $\pi$ we can subtract the contribution of the identity permutation, since all the products have weight at most $2d<t$. We obtain
+\[
+          W_{S',S'}=V^t(P_S-I)V\ (\pi),
+\]
+where $P_S$ is the permutation matrix of the cycle on $S$. For $S'=S$ the evaluation matrix is unit triangular in order of increasing weight. Its first column is constant. The right and left kernels of $P_S-I$ are precisely the constants, in any characteristic. Thus deleting row and column zero from the displayed matrix gives an invertible matrix. This includes the empty matrix for $k=1$.
+
+If $S'\ne S$, take $r\in S'\setminus S$. Its evaluation column on $S$ is zero, since a nonzero value would imply $r_{\ell j}\le x_{\ell j}$ for some $x\in S$ and all digits. This column is still present after deleting the constant. Thus among the minimum sets exactly one contributes a nonzero determinant after deletion. Expanding at index zero as in Theorem~\ref{groupcriterion}, its contribution has valuation exactly $h(k)+1$.
+
+It remains to consider sets of weight $h(k)+1$. If they contain zero they omit $\omega$, since their largest weight is at most $d+1<t$. If they omit zero, inserting zero in place of their largest index shows that all their weights must be $1$. As $2<t$, the same subtraction of the identity gives a matrix of rank at most $k-1$, the rank of $P_S-I$. In either case the determinant vanishes modulo $\pi$. This proves $w(e_k)=h(k)+1$.
+
+Reflection deals with the other half. For the central segment take the last $k$ with $k$th weight less than $t/2$. Contact there and at $N-k$ forces agreement throughout the segment by convexity. The endpoints and $t\le2$ are automatic. Any common convex lower bound is now bounded by $P_1(G)$ at every integer and hence everywhere by linear interpolation.
+\end{proof}
+
+\section{Cyclic groups of order a power of two}\label{cyc2}
+
+At order $4$ the two groups already behave differently. For $\Z_2\times\Z_2$ with signs we have $t=2$, so all the Newton polygons are straight. For $\Z_4$ interchange columns $1,2$ and then multiply column $1$ by $i$. The characteristic polynomial is $X^4-2iX^2-16$, giving slopes $1/2,1/2,3/2,3/2$ with $v(2)=1$. This attains $P_1(\Z_4)$.
+
+Let us now take $G=\Z_{2^a}$ with $a\ge3$ and put $m=2^{a-1}$. The weights are strictly increasing in the ordinary order of the indices. By symmetry the indices below weight $t/2$ are $0,\ldots,m-1$. Thus the determinants of Theorem~\ref{groupcriterion} are
+\[
+        \delta_j=\det\left(\sum_{y\in G}
+             \binom{\sigma(y)}{r}\binom ys\right)_{1\le r,s\le j}
+                  \in\F_2,\qquad 1\le j<m .
+\]
+They involve only the residues of $y,\sigma(y)$ modulo $m$, since the most significant binary digit does not occur in the binomial functions. Introduce the integer matrix
+\[
+      C_{uv}=\#\{y\in G:y=v\ (m),\ \sigma(y)=u\ (m)\},
+                     \qquad 0\le u,v<m .
+\]
+Each row and column has sum $2$. The corresponding bipartite multigraph is a union of even cycles, with a double edge allowed as a cycle of length $2$. Coloring the edges alternately gives $C=P+Q$ with $P,Q$ permutation matrices. Let $R=P^{-1}Q$, viewed also as a permutation on $m$ points.
+
+\begin{theorem}\label{twocycles}
+For $a\ge3$ the last two determinant tests are as follows.
+\begin{enumerate}
+\item We have $\delta_{m-1}=1$ precisely when $R$ is a single cycle.
+\item We have $\delta_{m-2}=1$ precisely when $R$ has two cycles, both of odd length.
+\end{enumerate}
+In particular the family for $\Z_{2^a}$ has no least Newton polygon.
+\end{theorem}
+\begin{proof}
+Work over $\F_2$ with $V=\F_2^m$, let $\mathbf1$ be the constant vector and set $E=\mathbf1^\perp$. The functions $\binom xr$, $0\le r<m$, are a basis of $V$ by triangularity. Omitting the last one gives a basis of $E$, since each remaining function misses a digit and thus sums to zero. The pairing $u^tCv$ kills constants on both sides. The last and penultimate tests amount to nondegeneracy on $V/\langle\mathbf1\rangle$ and $E/\langle\mathbf1\rangle$, respectively.
+
+The kernel of $C=P(I+R)$ consists of vectors constant on the cycles of $R$. This proves the first assertion. For the second, a vector $v\in E$ belongs to the right radical precisely when $Cv=0$ or $Cv=\mathbf1$. With at least three cycles the kernel already contains a nonconstant even vector. The same holds for two even cycles. For a single cycle put alternating entries $0,1$ around the cycle. This gives $Cv=\mathbf1$ and $v\in E$ because $m/2$ is even.
+
+With two odd cycles the equation $(I+R)v=\mathbf1$ is impossible by summing on either cycle. The only even vectors constant on the two cycles are the constants. This proves the second assertion.
+
+The tests are incompatible. A least polygon would have to be the greatest common convex lower bound of Theorem~\ref{pointwise}. By Theorem~\ref{groupcriterion} this would require passing both tests. This also completes the proof of Theorem~\ref{intro:p}.
+\end{proof}
+
+We will need the numbers of permutations passing the two tests separately. The double edges in the graph are important for the count.
+
+\begin{proposition}\label{twocounts}
+The numbers of permutations of $2m$ points passing the last and the penultimate tests, respectively, are
+\[
+        2^{2m-1}m!(m-1)!,\qquad
+        2^{2m-2}m!(m-1)!\sum_{\substack{1\le j<m\\j\ {\rm odd}}}\frac1j .
+\]
+Here the phases are left out of the count.
+\end{proposition}
+\begin{proof}
+Suppose $R$ has $c$ cycles, of which $s$ are singletons. There are $2^{2m-s}$ permutations giving $C$. Indeed the two input slots and the two output slots at each residue can be assigned independently, with one overcount by $2$ at each double edge. On the other hand $C$ has $2^{c-s}$ ordered decompositions $P+Q$, by the two colorings on each component other than a double edge. Thus each ordered pair has weight $2^{2m-c}$ in the count.
+
+We have $m!$ choices of $P$, and $(m-1)!$ single cycles for $R$. For two odd cycles, choosing the supports and their cyclic orders gives
+\[
+ \frac{m!}{2}\sum_{\substack{1\le j<m\\j\ {\rm odd}}}\frac1{j(m-j)}
+        =(m-1)!\sum_{\substack{1\le j<m\\j\ {\rm odd}}}\frac1j .
+\]
+Multiplying by the respective weights gives the result.
+\end{proof}
+
+\subsection*{The two minimal polygons at order eight}
+
+Take $G=\Z_8$. We use $w(\zeta_8-1)=1$, so $w(2)=4$ and $t=12$. The Hodge slopes and the first four interior heights of $P_1(G)$ are
+\[
+           (0,1,3,4,8,9,11,12),\qquad (1,2,5,9).
+\]
+The two incompatible tests concern heights $5$ and $9$. To find the possible replacements we need one more piece of information at the midpoint.
+
+\begin{lemma}\label{parity}
+If $T=1$ then $e_4=0$ or $w(e_4)$ is odd.
+\end{lemma}
+\begin{proof}
+Since $F_8^2$ is $8$ times the permutation matrix of negation, $(\det F_8/8^4)^2=\pm1$. The permutation contributes a sign and the product of the phases is an odd power of $\zeta_8$. Thus $\det H/8^4=\zeta_8^u$ with $u$ odd. By reflection $e_4=\zeta_8^u\overline{e_4}$, so
+\[
+                  \frac{e_4}{1+\zeta_8^u}\in\Q(\sqrt2).
+\]
+Every nonzero element of this real subfield has even valuation. Indeed the two terms in $x+y\sqrt2$ for rational $x,y$ have valuations in $4\Z$ and $2+4\Z$ when nonzero. Finally $w(1+\zeta_8^u)=1$, proving the claim.
+\end{proof}
+
+Order polygons by their heights. A minimal polygon has no strictly smaller member of the family. A least polygon lies below every member.
+
+\begin{theorem}\label{minima}
+For $\Z_8$ there are exactly two minimal polygons $A,B$. Their slopes and equality conditions are given by
+\[
+ \begin{array}{c|c|c}
+       &\text{Slopes}&\text{Condition}\\ \hline
+      A&(1,1,3,6,6,9,11,11)&T\delta_1\delta_2=1\\
+      B&(1,1,7/2,7/2,17/2,17/2,11,11)&T\delta_1\delta_3=1 .
+ \end{array}
+\]
+Each occurs for $2^{33}$ normalized matrices.
+\end{theorem}
+\begin{proof}
+If $w(e_3)\ge6$, taking the lower hull with this improved bound and its reflection gives $B$ as a lower bound. Its strict vertices on the left, including the midpoint, are at $2,4$. By the residue formula of Theorem~\ref{groupcriterion} equality holds just when $T\delta_1\delta_3=1$. This condition itself forces $\delta_2=0$ by Theorem~\ref{twocycles}.
+
+Otherwise $w(e_3)=5$, so $T\delta_2=1$. Then $\delta_3=0$ and $w(e_4)\ge10$. Lemma~\ref{parity} improves this to $11$. Taking the lower hull now gives $A$, with strict vertices on the left at $2,3$. Thus equality holds just when $T\delta_1\delta_2=1$. The polygons are incomparable, since their heights at $3,4$ are $(5,11)$ and $(11/2,9)$ respectively.
+
+It remains to show that both occur and to count them. By Proposition~\ref{twocounts} there are $18\,432$ permutations with $\delta_3=1$ and $12\,288$ with $\delta_2=1$. In both cases $\delta_1=u^tCv$, where $u,v$ indicate the odd residues on the two sides. The counts are invariant under separate relabelings of the two sets of residues. We may therefore take $u,v$ independently uniform on the six vectors of weight two.
+
+For a $4$-cycle $R$, two choices of $v$ correspond to opposite pairs in the cycle. Then $Cv=\mathbf1$ and the test fails. The other four give $Cv$ of weight two. For a $3$-cycle and a fixed point all six give weight two, as is seen from $C=P(I+R)$. Against a vector of weight two, four of the six choices of $u$ give scalar product $1$. Thus the two permutation counts after the first test are
+\[
+          18\,432(4/6)^2=8\,192,\qquad
+          12\,288(4/6)=8\,192 .
+\]
+There are $8^7/2$ choices of phases with $T=1$ in each case. This gives Theorem~\ref{intro:eight}.
+\end{proof}
+
+For example, multiply column $1$ by $\zeta_8$ after applying the indicated permutations. Listed in order of the inputs $0,\ldots,7$, they give the following coefficient valuations.
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+$\sigma$ & $(w(e_1),w(e_2),w(e_3),w(e_4))$ & Polygon\\
+\midrule
+$(0,1,2,3,4,6,7,5)$ & $(3,2,5,13)$ & $A$\\
+$(0,1,2,3,5,7,4,6)$ & $(2,2,6,9)$ & $B$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the first example the coefficient at $4$ has valuation $13$, whereas the height of the Newton polygon is $11$. To see the crossings, subtract the Hodge height $h$ from both polygons, as in the picture below.
+
+\begin{center}
+\setlength{\unitlength}{1pt}
+\small
+\begin{picture}(385,116)(-20,-17)
+\color{black!17}
+\multiput(0,0)(36,0){9}{\line(0,1){84}}
+\multiput(0,28)(0,28){3}{\line(1,0){288}}
+\color{black!70}
+\put(0,0){\line(1,0){288}}
+\put(0,0){\line(0,1){88}}
+\put(-8,28){\makebox(0,0){1}}\put(-8,56){\makebox(0,0){2}}\put(-8,84){\makebox(0,0){3}}
+\put(0,-10){\makebox(0,0){0}}\put(36,-10){\makebox(0,0){1}}
+\put(72,-10){\makebox(0,0){2}}\put(108,-10){\makebox(0,0){3}}
+\put(144,-10){\makebox(0,0){4}}\put(180,-10){\makebox(0,0){5}}
+\put(216,-10){\makebox(0,0){6}}\put(252,-10){\makebox(0,0){7}}
+\put(288,-10){\makebox(0,0){8}}\put(301,-10){\makebox(0,0){$k$}}
+\linethickness{1.25pt}
+\color{linkred}
+\qbezier(72,28)(90,28)(108,28)\qbezier(108,28)(126,56)(144,84)
+\qbezier(144,84)(162,56)(180,28)\qbezier(180,28)(198,28)(216,28)
+\put(108,28){\circle*{3.5}}\put(144,84){\circle*{3.5}}\put(180,28){\circle*{3.5}}
+\put(305,68){\line(1,0){18}}\put(329,68){\makebox(0,0)[l]{$A-h$}}
+\color{citeblue}
+\qbezier(72,28)(90,35)(108,42)\qbezier(108,42)(126,35)(144,28)
+\qbezier(144,28)(162,35)(180,42)\qbezier(180,42)(198,35)(216,28)
+\put(108,42){\circle*{3.5}}\put(144,28){\circle*{3.5}}\put(180,42){\circle*{3.5}}
+\put(305,51){\line(1,0){18}}\put(329,51){\makebox(0,0)[l]{$B-h$}}
+\color{black!75}
+\qbezier(0,0)(18,14)(36,28)\qbezier(36,28)(54,28)(72,28)
+\qbezier(216,28)(234,28)(252,28)\qbezier(252,28)(270,14)(288,0)
+\put(72,28){\circle*{3.5}}\put(216,28){\circle*{3.5}}
+\put(305,34){\line(1,0){18}}\put(329,34){\makebox(0,0)[l]{Both}}
+\end{picture}
+\end{center}
+
+\subsection*{Taking a direct product}
+
+The following table compares some small groups. It counts permutations passing all tests of Theorem~\ref{groupcriterion}, before choosing phases. The middle column gives the sizes of the matrices $B_d$ in order.
+\begin{center}
+\begin{tabular}{lcrr}
+\toprule
+$G$ & Sizes & Passing & Total\\
+\midrule
+$\Z_4$ & $1$ & $16$ & $24$\\
+$\Z_8$ & $1,2,3$ & $0$ & $40\,320$\\
+$\Z_4\times \Z_2$ & $1,2$ & $8\,192$ & $40\,320$\\
+$\Z_2^3$ & $3$ & $10\,752$ & $40\,320$\\
+$\Z_9$ & $1,2,3$ & $157\,464$ & $362\,880$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These counts are obtained by enumerating the permutations fixing zero and multiplying by $\#G$, as in \hyperref[code:repro]{\texttt{groups.py}}. Indeed translating the outputs preserves every test. In one cyclic coordinate, Vandermonde's identity expands $\binom{x+c}r$ as $\binom xr$ plus lower binomials. Reduction of $x+c$ modulo $p^b$ does not change the result modulo $p$ for $r<p^b$, by Lucas' formula. Taking products therefore gives a triangular change with diagonal $1$, and the constant pairs to zero. For instance, for $\Z_4\times \Z_2$, label $(x,y)$ by $x+4y$. The permutation $(0,1,2,4,5,3,6,7)$ passes both tests.
+
+A further question is whether a group failing the tests can be a direct factor of a group passing them. Even the square of our first counterexample works.
+
+\begin{proposition}\label{square}
+For $G=\Z_8\times \Z_2$ and $G=\Z_8\times \Z_8$ the polygon $P_1(G)$ is attained.
+\end{proposition}
+\begin{proof}
+Label $(x,y)$ by $x+8y$ and take $\tau$ equal to $1$ at label $1$ and zero elsewhere. For $\Z_8\times \Z_2$ take the permutation
+\[
+           (7,0,13,3,6,8,15,14,12,2,1,9,10,4,11,5).
+\]
+For $\Z_8\times \Z_8$ read the six bits of the label, least significant first, as coefficients in the basis $1,z,\ldots,z^5$ of $\F_2[z]/(z^6+z+1)$. Send the resulting element $x$ to $(1+z^2+z^4)/x$, fixing zero, then interchange the outputs at labels $10$ and $27$. The modulus is irreducible since it has no irreducible factor of degree at most $3$.
+
+Here are the finite determinant computations, with the digit weights in the order of the bits.
+\[
+ \begin{array}{c|c|c}
+ \text{Weights}&\text{Sizes of }B_d&\text{Determinants}\\ \hline
+ (1,3,8,4)&1,2,4,5,6&1,1,1,1,1\\
+ (1,3,8,1,3,8)&2,3,5,9,11,12,14,17,21,23,27&1,1,1,1,1,1,1,1,1,1,1
+ \end{array}
+\]
+To reproduce the table, list the nonempty bit sets of weight less than half the total, in increasing weight. For sets $r,s$ enter the parity of the number of labels containing $s$ whose images contain $r$. This is precisely the binomial pairing. Eliminate over $\F_2$ in each indicated leading square, as in \hyperref[code:repro]{\texttt{groups.py}}. Theorem~\ref{groupcriterion} gives equality.
+\end{proof}
+
+Why did we have to mix the two coordinates in this construction? Tensoring two choices for $\Z_8$ gives first slope at least $2$ by Proposition~\ref{basic}, whereas we want $1$. In fact, even allowing the phases to depend arbitrarily on both coordinates does not suffice.
+
+\begin{proposition}\label{mixing}
+Let $G=G_1\times G_2$ be a product of two nontrivial finite abelian $p$-groups, with $t=w(\#G)\ge3$. If $\sigma(x,y)=(\sigma_1(x),\sigma_2(y))$, then $P_1(G)$ is unattainable for this permutation, for any choice of phases in $\mu_{\exp(G)}$.
+\end{proposition}
+\begin{proof}
+Use cyclic coordinates separately on the factors. Each weight one function in $B_1$ is a single digit in one of the two groups. If the two functions in an entry come from the same group, summing over the other gives zero in $\F_p$. Otherwise the sum factors, and the permutations disappear by a change of variables. The entry is then the ordinary sum of a product of weight $2<t$, again zero by Section~\ref{pure}. Thus $B_1=0$. Since weight $1$ occurs and is less than $t/2$, Theorem~\ref{groupcriterion} gives the assertion.
+\end{proof}
+
+\section{The first two bounds in prime order}\label{prime}
+
+Let $p=2m+1\ge5$ be prime and identify $G=\Z_p$ with the additive group of $\F_p$. Put $\zeta=\exp(2\pi i/p)$, $\pi=\zeta-1$ and $w(\pi)=1$, so $w(p)=2m$. With the notation of Section~\ref{pure} we have
+\[
+        H=H(\sigma,\tau)=F_pPD,\qquad
+        H_{ij}=\zeta^{i\sigma(j)+\tau(j)},\qquad \tau(0)=0 .
+\]
+There are $p!\,p^{p-1}$ choices. The weights are $0,\ldots,p-1$, so $h_k=h(k)=k(k-1)/2$. The reflection formula becomes
+\[
+ e_{p-k}=\det H\,p^{-k}\bar e_k,\qquad
+ w(e_{p-k})=w(e_k)+(p-2k)m.
+\]
+In particular the middle slope is $m$, and the second half of the polygon is determined by the first. Let us denote by $P_1$ the symmetric polygon with first $m$ heights $h_k+1$ for $1\le k\le m$. We will recover the lower bound of \cite{ct} and determine the equality case at the same time.
+
+\begin{definition}
+The mixed moment matrices of $\sigma$ and the phase sum of $\tau$ are
+\[
+ B_r=\left(\sum_{j\in\F_p}\sigma(j)^a j^b\right)_{1\le a,b\le r},
+ \qquad T=\sum_{j\in\F_p}\tau(j)
+\]
+over $\F_p$. We write $\delta_r=\det B_r$ and $c_r=\prod_{b=1}^r b!$.
+\end{definition}
+
+For the second bound we use a variant of the Pascal factorization. It is useful because it keeps track of the first powers of $\pi$ in each coefficient, even when cancellation occurs. In fact, although all minors of $F_p$ are nonzero by the prime order uncertainty principle of Tao \cite{n:Tao}, a sum of principal minors can vanish.
+
+Use representatives in $\{0,\ldots,p-1\}$ for field elements in binomial coefficients and set
+\[
+ L_{jb}=\binom jb,\quad
+ u_j=\frac{\zeta^j-1}{\pi},\quad
+ \Delta_{aa}=\pi^a,\quad
+ W_{ab}=\sum_j u_{\sigma(j)}^a\zeta^{\tau(j)}\binom jb ,
+ \qquad 0\le a,b<p .
+\]
+Here $\Delta$ is diagonal, and $u_j^0=1$ also for $j=0$. Expanding
+$(1+\pi u_{\sigma(j)})^i$ gives $L^{-1}HL=\Delta W$.
+In particular, with $W_{S,S}$ a principal submatrix,
+\[
+ e_k=\sum_{|S|=k}\pi^{\sum_{s\in S}s}\det W_{S,S}.
+\]
+Both $W_{0b}$ and $W_{b0}$ vanish modulo $\pi$ for $0\le b\le p-2$,
+by $u_j=j\ (\pi)$ and the vanishing of the sums of powers of
+degrees below $p-1$ over $\F_p$.
+
+\begin{lemma}\label{n:leading}
+We have $e_1/\pi=T+\delta_1\ (\pi)$. For $2\le k\le m$ we have
+\[
+ w(e_k)\ge h_k+1,\qquad
+ c_r\frac{e_k}{\pi^{h_k+1}}=T\delta_r\ (\pi)
+\]
+with $r=k-1$.
+\end{lemma}
+\begin{proof}
+Expand the diagonal entries of $H$ to first order for $e_1$.
+In the weighted minor expansion above the unique subset of weight $h_k$ is
+$\{0,\ldots,r\}$. The unique subset of weight $h_k+1$ replaces
+$r$ by $r+1$ and still contains $0$ with all indices at most $p-2$.
+Its determinant vanishes modulo $\pi$. In the lowest weight determinant,
+every term moving index zero has two factors divisible by $\pi$.
+The fixed-index terms contain $W_{00}=\pi T\ (\pi^2)$.
+The remaining block reduces to $B_r$ times the triangular
+change from powers to binomials of degrees $1,\ldots,r$, whose
+determinant is $1/c_r$. This gives the formula.
+\end{proof}
+
+We can now read the exact test from the corners of the polygon.
+
+\begin{theorem}\label{n:agree}
+For $1\le R\le m-1$ the first $R+1$ slopes of $H$ agree with $P_1$ if and only if $T\delta_1\ldots\delta_R\ne0$. At $R=m-1$ this gives the first assertion of Theorem~\ref{n:thA}.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{n:leading} and reflection the coefficient points all lie on or above $P_1$. Its strict vertices on the left are precisely at $2,\ldots,m$. A strict vertex is attained if and only if the corresponding coefficient has the prescribed valuation. In fact a convex combination of the other points would be strictly higher at this abscissa.
+
+Thus we need equality for $k=2,\ldots,R+1$, and the lemma gives exactly the announced product. For $R=m-1$ reflection finishes the argument. Each value of $T$ occurs $p^{p-2}$ times on the normalized phases. Excluding $0$ gives $(p-1)p^{p-2}$ possibilities.
+\end{proof}
+
+For the permutation $\sigma(0)=0$, $\sigma(j)=j^{-1}$ for $j\ne0$, one has
+\[
+ (B_r)_{ab}=\sum_{j\ne0}j^{b-a}=-\delta_{ab},\qquad 1\le a,b\le r\le m-1.
+\]
+This proves sharpness for every $p$ under consideration. For comparison, an affine permutation has $B_r=0$ throughout the same range, by the power sum formula.
+
+\subsection*{The product of the phases}
+
+Let us now require that the product of the diagonal entries of $D$ be $1$. Thus $T=0$, and we have to go one step further in the calculation. For the rest of this section and in Section 6 we take $p\ge7$. Denote by $P_2$ the symmetric polygon whose first height is $1$ and whose heights at $2\le k\le m$ are $h_k+2$.
+
+Consider the column vectors
+$X_r=(\sum_j j^b\tau(j))_{b=1}^r$ and
+$Y_r=(\sum_j\sigma(j)^a\tau(j))_{a=1}^r$. Put
+$C=\frac12\sum_j\tau(j)^2$.
+
+\begin{lemma}\label{n:second}
+For $3\le k\le m$ and $r=k-1$,
+\[
+ c_r\frac{e_k}{\pi^{h_k+2}}=
+ \det\begin{pmatrix}C&X_r^t\\Y_r&B_r\end{pmatrix}\ (\pi).
+\]
+The quotient is integral. For $k=2$ the inequality $w(e_2)\ge3$ holds.
+\end{lemma}
+\begin{proof}
+The sum of the constant terms in $W_{00}$ is $p$, and the sum of the
+linear coefficients is divisible by $p$. Thus
+$W_{00}=\pi^2 C\ (\pi^3)$. For $1\le a,b\le m$ we have
+\[
+ \frac{W_{0b}}{\pi}=\sum_j\tau(j)\binom jb\ (\pi),\qquad
+ \frac{W_{a0}}{\pi}=
+ \sum_j\sigma(j)^a\tau(j)
+ +\frac{a}{2}\sum_j \big(\sigma(j)^{a+1}-\sigma(j)^a\big)
+ =(Y_m)_a\ (\pi) .
+\]
+The second expression uses
+$u_y=y+\pi\binom y2+O(\pi^2)$, with $a+1<p-1$.
+For each subset containing zero with maximum at most $p-2$, a factor
+$\pi$ can be removed from row zero and another from column zero
+because $W_{00}$ is divisible by $\pi^2$. For $k\ge3$, every subset of
+weight at most $h_k+2$ contains zero, since omitting zero costs at least
+$k$ in weight. Its maximum is at most $k+1\le p-2$.
+Consequently only the minimum subset contributes to the residue.
+After the two divisions the change of binomial basis used in
+Lemma~\ref{n:leading} gives the displayed determinant.
+For $k=2$ the inequality follows directly from Lemma~\ref{n:leading}.
+Here the subset $\{1,2\}$ can contribute to the next residue, so we
+have deliberately excluded this index from the determinant formula.
+\end{proof}
+
+On the space of functions on $\F_p$ use the symmetric form
+$\langle f,g\rangle=\sum_j f(j)g(j)$. Its quotient
+\[
+ V=\mathbf 1^\perp/\langle\mathbf 1\rangle
+\]
+is nondegenerate of dimension $p-2$ since the radical of
+$\mathbf 1^\perp$ is the constant line. Each class has a unique
+representative vanishing at zero, exactly the phase normalization.
+Let $U_r$ be the span in $V$ of the classes of $j,\ldots,j^r$ and
+$W'_r$ the analogous span for $\sigma(j)$. These spaces are totally
+isotropic for $r\le m-1$, since $2r<p-1$. Their cross-pairing
+has matrix $B_r$ in the order $W'_r,U_r$.
+
+\begin{lemma}\label{n:projection}
+If $\delta_r\ne0$, the sum $E_r=U_r+W'_r$ is a nondegenerate
+$2r$-dimensional space. For $v=[\tau]$ and projection $v_r$ onto
+$E_r^\perp$ along $E_r$, the determinant in Lemma~\ref{n:second}
+equals $\delta_r\langle v_r,v_r\rangle/2$.
+\end{lemma}
+\begin{proof}
+The Gram matrix in the order $U_r,W'_r$ is
+$\left(\begin{smallmatrix}0&B_r^t\\B_r&0\end{smallmatrix}\right)$.
+The coordinates of the component in $E_r$ are
+$(B_r^{-1}Y_r,B_r^{-t}X_r)$. Its half-norm is
+$X_r^t B_r^{-1}Y_r$. Subtraction from $C$ is exactly the Schur
+complement of $B_r$.
+\end{proof}
+
+To count the phases, we shall use the fact that increasing $r$ by $1$ removes a hyperbolic plane from the space on which we compute the quadratic form.
+
+\begin{theorem}\label{primePtwo}
+On $T=0$ we have the lower bound $P_2$. Equality holds precisely when $\delta_1\ne0$ and all the bordered determinants of Lemma~\ref{n:second} are nonzero, for $2\le r\le m-1$. When every $B_r$ is invertible, the count is the one in Theorem~\ref{n:thA}.
+\end{theorem}
+\begin{proof}
+At $k=1$ the lower bound is $1$. For $2\le k\le m$ the heights
+$h_k+2$ now give a convex bound with first slopes $1,2,2$, followed
+by the successive integers starting at $3$ as needed. Reflecting gives
+$P_2$. The strict vertices in the first half are $1,3,\ldots,m$,
+where this list means $1$ together with all integers from $3$ to $m$.
+If all determinants are nonzero the first vertex occurs automatically
+because $e_1/\pi=\delta_1\ (\pi)$. The others occur exactly when all
+half-norms of $v_r$, $2\le r\le m-1$, are nonzero.
+
+The filtration $E_2\subset\cdots\subset E_{m-1}$ has nondegenerate
+terms. The last complement is a nondegenerate line. Each space
+$E_r\cap E_{r-1}^\perp$, $3\le r\le m-1$, is a hyperbolic plane.
+Indeed one can subtract a combination of $j,\ldots,j^{r-1}$ from
+$j^r$ to make it orthogonal to $W'_{r-1}$ by invertibility of
+$B_{r-1}$. It remains orthogonal to $U_{r-1}$, is nonzero by the
+polynomial degree bound, and is isotropic. In a nondegenerate plane
+with this vector one can choose a second vector pairing to one, then
+subtract a multiple of the first to make the second isotropic as well.
+The half-norm in these coordinates is $xy$.
+
+Start with one of $p-1$ nonzero vectors on the last line. Given a
+nonzero accumulated half-norm $u$, adding a plane leaves $p^2-p+1$
+choices, since precisely $p-1$ of the $p^2$ pairs solve $xy=-u$.
+After $m-3$ planes the component in $E_2$ is unrestricted, giving
+$p^4$ choices. This proves the count, also when $m=3$.
+\end{proof}
+
+For inversion the two counts thus obtained are $100\,842$ and $14\,406$ for the
+first two rows at $p=7$ in the inversion table of \cite{ct}.
+The argument applies unchanged to every permutation satisfying the
+same nonvanishing conditions.
+
+\section{Counting phases in prime order}\label{n:profile}
+
+If a leading square of $B_{m-1}$ is singular we cannot use its inverse to compute the projection. But the extra row and column in Lemma~\ref{n:second} can make up for a loss of one rank. To see which coordinates of the phase can do this, we need to follow the pivots through the whole matrix.
+
+Put $n=m-1$ and write $d_r=r-\operatorname{rank} B_r$. We use the rank profile matrix of $B_n$ in the sense of Dumas, Pernet and Sultan \cite{n:DPS}. This is a partial permutation matrix $M$ for which every leading rectangle has the same rank as the corresponding rectangle of $B_n$. To obtain it, process rows in order. For each nonzero residual row scale its first nonzero entry to one, clear its column below by row operations and its row to the right by column operations. Previous pivot columns, already zero in the current row, are preserved. Every operation preserves the ranks of all leading rectangles. The ranks determine the pivot positions by taking successive differences in both indices. In particular these operations amount to changing the two ordered bases of $W'_n,U_n$ compatibly with their flags.
+
+\begin{theorem}\label{n:profilecount}
+For $p\ge7$, let $f$ be the number of diagonal ones of $M$. Put
+\[
+ J=\{r:2\le r\le n,\ d_r=0\},\qquad
+ k=|J|,\qquad b=\#\{r:r,r+1\in J\}.
+\]
+If $d_1>0$ or any $d_r>1$, no phase with $T=0$ attains $P_2$. Otherwise the exact number is
+\[
+ p^{p-2}\left(1-\frac1p\right)^{n-f+k-b}
+ \left(1-\frac{p-1}{p^2}\right)^b
+\]
+for the given permutation.
+\end{theorem}
+\begin{proof}
+As in the proof of Theorem~\ref{primePtwo}, the vertex at one requires $\delta_1\ne0$. The other vertices require all bordered determinants of Lemma~\ref{n:second} for $2\le r\le n$ to be nonzero. A border raises rank by at most two, which excludes $d_r>1$. Assume these tests on the nullities pass.
+
+Choose bases $w_i,u_j$ of $W'_n,U_n$ with pairing $M$. Each pivot $(i,j)$ gives a hyperbolic plane on $w_i,u_j$, perpendicular to all other pivot planes. If $d_n=0$, the remaining space is a nondegenerate line since $\dim V=2n+1$. If $d_n=1$, the unmatched row vector and unmatched column vector span the same isotropic line. Indeed the unmatched row is perpendicular to $U_n$ and isotropic. Any such vector lies in $U_n$ because an isotropic space of dimension $n+1$ in $V$ is impossible by nondegeneracy. It therefore lies in the one-dimensional kernel on the column side. Pair this common line with a dual isotropic vector in the orthogonal complement of the pivot planes, using the plane construction in Theorem~\ref{primePtwo}. Again this leaves a nondegenerate line. Thus a uniform phase with $T=0$ has independent uniform coordinates in $n$ hyperbolic planes and one line.
+
+Whenever $d_r=1$, the leading square of $M$ misses one row and one column. By expansion along these two positions, the bordered determinant is nonzero exactly when both pairings of $v$ with the two unmatched basis vectors are nonzero. For a pivot $(i,j)$ with $i<j$, the row $i$ is unmatched in each square from $i$ to $j-1$, so the pairing with $w_i$ must be nonzero. For $j<i$ the pairing with $u_j$ is required instead. Diagonal pivots impose no such restriction. Every globally unmatched index has this requirement from its first appearance, giving just one condition on the common line if $d_n=1$. All these tests start at indices at least two because $d_1=0$. This proves that in exactly $n-f$ planes one coordinate is required to be nonzero, contributing the factor $(1-1/p)^{n-f}$. Conditional on these tests, the half-norm $xy$ of each such plane is uniform, since its unrestricted coordinate remains uniform. Distinct planes remain independent.
+
+At each $r\in J$ the required half-norm is the sum over the planes outside the leading square and the residual line, by Lemma~\ref{n:projection}. Process these indices in decreasing order. At the largest one the probability of nonvanishing is $1-1/p$. Indeed if its index is $n$ only the line remains. Otherwise the next square is singular, and a constrained plane occurs in the complement, making the sum uniform. Between consecutive indices $r<s$ of $J$, all new planes have both indices in $(r,s]$, because both endpoint squares are full. When $s=r+1$ one unrestricted hyperbolic plane is added, preserving a nonzero sum with probability $1-(p-1)/p^2$. For $s>r+1$ there is a moved pivot since the first intermediate square is singular. Its uniform contribution gives probability $1-1/p$. Multiplying proves the formula, including the case $J=\varnothing$ when no norm tests are needed.
+\end{proof}
+
+Here is a small example where the extra row and column are essential. Put $p=7$ and take
+\[
+ (\sigma(0),\ldots,\sigma(6))=(0,1,2,3,4,6,5).
+\]
+The mixed matrix $B_2$ is the negative of the outer product of the vector $(5-6,5^2-6^2)^t$ with itself, since the identity permutation contributes zero. Thus $\delta_1\ne0$ but $B_2$ has rank $1$. The rank profile has just the first diagonal pivot. We have $J=\emptyset$ and the formula gives $6\cdot7^4=14\,406$ phases. This happens to be the very same count as for inversion, for which $B_2$ is invertible.
+
+\subsection*{Outside the phase hyperplane}
+
+The heights of $P_2$ require $T\delta_r=0$ for every $1\le r\le n$, including $r=1$ by the height required at $k=2$. Hence for $T\ne0$ all leading squares are singular. The first vertex is then automatic. We keep $X_r,Y_r$ as before and set
+\[
+ (D_r)_{ab}=\sum_j\sigma(j)^a j^b\tau(j),\qquad I_r=\{1,\ldots,r-1,r+1\},
+ \qquad A_r=\left(\sum_j\sigma(j)^a j^b\right)_{a,b\in I_r}.
+\]
+
+\begin{theorem}\label{n:offset}
+For $p\ge7$, suppose $\delta_1=\cdots=\delta_n=0$. Put $F_1=T$ and, for $2\le r\le n$, put
+\[
+ F_r=T\,Tr(\operatorname{adj}(B_r)D_r)
+       -X_r^t\operatorname{adj}(B_r)Y_r+\frac{T}{r+1}\det A_r.
+\]
+The simultaneous conditions $T\ne0$ and polygon $P_2$ are equivalent to $F_r\ne0$ for every $1\le r\le n$. Write $Z_\lambda$ for the number of zeros of $\sum_r\lambda_r F_r$ on the $p-1$ free phase coordinates. Define $\omega(0)=p-1$ and $\omega(a)=-1$ for $a\ne0$. The number of phases satisfying all the tests is
+\[
+ \frac{1}{p^n}\left((p-1)^n p^{p-1}
+ +\sum_{[\lambda]\in P^{n-1}(\F_p)}
+ \left(\prod_r\omega(\lambda_r)\right)(p Z_\lambda-p^{p-1})\right).
+\]
+Thus a count valid for all permutations requires at most $(p^n-1)/(p-1)$ individual quadratic zero counts per permutation in this branch.
+\end{theorem}
+\begin{proof}
+Fix $r\ge2$ and put $k=r+1$. We compute $c_r e_k/\pi^{h_k+2}$ modulo $\pi$, integral by Lemma~\ref{n:leading}. As before the relevant subsets contain zero and their largest index is at most $p-2$, so each determinant is divisible by $\pi$. Only weights $h_k$ and $h_k+1$ remain.
+
+For the minimum subset pass from binomial columns to powers, introducing the factor $c_r$. The matrix then has the form
+\[
+ \begin{pmatrix}
+  \pi T+O(\pi^2)&\pi X_r^t+O(\pi^2)\\
+  \pi Y_r+O(\pi^2)&B_r+\pi(D_r+E_r)+O(\pi^2)
+ \end{pmatrix}.
+\]
+The second coefficient in the corner is immaterial since $\delta_r=0$. By the expansion of $u_y$ in Lemma~\ref{n:second}, the extra correction is
+\[
+ (E_r)_{ab}=\frac a2\sum_j\big(\sigma(j)^{a+1}-\sigma(j)^a\big)j^b .
+\] All computations through order two may use coefficients modulo $p$ since $w(p)=p-1$. By multilinearity the block determinant has first correction
+\[
+ Tr(\operatorname{adj}(B_r)D_r)+\frac r2 M_r,
+ \qquad M_r=\det\left(\sum_j\sigma(j)^a j^b\right)_{a\in I_r,\ 1\le b\le r}.
+\]
+The terms duplicating a row vanish, and row scalings multiply $\delta_r=0$. Expansion along the border now gives $T$ times this correction minus $X_r^t\operatorname{adj}(B_r)Y_r$.
+
+The weight $h_k+1$ subset has indices $\{0\}\cup I_r$. Only the corner contributes at first order. The last column polynomial after multiplying by $(r+1)!$ is $j^{r+1}-\binom{r+1}2 j^r$ plus terms eliminated by earlier columns. With the prescribed factor $c_r$ the contribution is
+\[
+ \frac{T}{r+1}\left(\det A_r-\binom{r+1}2 M_r\right).
+\]
+The $M_r$ terms cancel, proving the stated residue. The inequalities at the remaining indices and reflection give the claimed polygon criterion.
+
+Finally, for $\psi(a)=\zeta^a$ use
+$p\,\mathbf1_{x\ne0}=\sum_a\omega(a)\psi(ax)$. Multiply these identities and sum over phases. Group nonzero frequency vectors into projective lines, on which the weight is constant. The sum over nonzero scalars is $p-1$ at zeros and $-1$ elsewhere. This gives the formula.
+
+Each $Z_\lambda$ can be computed by completing squares. If a linear term survives on the radical, exactly $p^{p-2}$ solutions occur. Otherwise the radical coordinates are free. For each remaining diagonal term $a x^2$ update the counts $g(t)$ of values already attained to $\sum_{x\in\F_p}g(t-a x^2)$, starting with the constant term. This gives an elementary polynomial-time calculation per projective point.
+\end{proof}
+
+\section{A distribution theorem for mixed moments}
+
+We turn to the question of how frequently the first tests succeed. There is a useful link with the problem of counting permutation polynomials by degree, studied by Das \cite{das} and by Konyagin and Pappalardi \cite{kp}. Let $g_a$ be the polynomial of degree at most $p-1$ representing the function $j\mapsto\sigma(j)^a$. Then
+\[
+ (B_R)_{ab}=-[X^{p-1-b}]g_a(X),\qquad 1\le a,b\le R\le m-1.
+\]
+Indeed, when summing $X^b g_a(X)$ over the field, only the term of degree $p-1$ contributes. The first row therefore prescribes coefficients of a permutation polynomial. Here we need the corresponding coefficients of its first $R$ powers, reduced as functions on the field.
+
+For an integer $1\le R\le m-1$, consider the random matrix $B_R$ for
+a uniformly chosen permutation. Write $\operatorname{per}$ for the
+permanent, and $\|\cdot\|$ for the complex Euclidean operator norm.
+The next estimate holds for \emph{every} event in the matrix space.
+
+\begin{proposition}\label{n:uniform}
+For $1\le R\le m-1$ and a uniform permutation we have
+\[
+ \left|\Pr(B_R\in\mathcal E)-\frac{\#\mathcal E}{p^{R^2}}\right|
+ \le \frac{p^{R^2/2}}{p!}\big(Rp+(R-1)p\sqrt p\big)^{p/2}
+\]
+for every $\mathcal E\subset M_R(\F_p)$.
+\end{proposition}
+\begin{proof}
+A nonzero frequency $A=(a_{uv})$ for the coordinatewise pairing
+gives the polynomial and matrix
+\[
+ f(x,y)=\sum_{u,v=1}^R a_{uv}x^v y^u,\qquad M_{xy}=\zeta^{f(x,y)} .
+\]
+The expectation of the corresponding additive character of $B_R$ is
+$\operatorname{per}(M)/p!$ by direct expansion. For any complex
+$p\times p$ matrix,
+\[
+ |\operatorname{per}(M)|\le \|M\|^p .
+\]
+In fact let $\eta$ be the sum of all $p!$ elementary tensors obtained
+by permuting the standard basis vectors in a tensor of length $p$,
+divided by $\sqrt{p!}$. These tensors are orthonormal, and
+$\eta^* M^{\otimes p}\eta=\operatorname{per}(M)$ by pairing the two
+permutations in the expansion. The bound follows by taking norms.
+
+Fix a row $x$. Some coefficient of $y^u$ in $f$ is a nonconstant
+polynomial in $x$ of degree at most $R$, since there are no pure
+monomials and $A\ne0$. There are therefore at most $R$ indices $x'$
+with $f(x',Y)=f(x,Y)$, including $x$ itself. At the other indices the
+difference is a nonconstant polynomial of degree at most $R<p$,
+as the constant term vanishes. Consequently
+\[
+ |(MM^*)_{x x'}|
+ =\left|\sum_{y\in\F_p}\zeta^{f(x,y)-f(x',y)}\right|
+ \le (R-1)\sqrt p
+\]
+at those indices by the polynomial Weil bound \cite{n:Weil}, with
+the linear case following from character orthogonality. This includes
+separable phases such as $f(x,y)=g(x)h(y)$ and permits repeated rows.
+The row sum bound for the Hermitian matrix $MM^*$ gives
+$\|M\|^2\le Rp+(R-1)p\sqrt p$.
+
+Let $\nu$ be the difference between the law of $B_R$ and the uniform measure on the additive group of size $N=p^{R^2}$. Its Fourier transform, obtained by summing the point masses against the characters, vanishes at $0$. The other values are bounded by the permanent estimate. By Cauchy--Schwarz and Plancherel,
+\[
+ |\nu(\mathcal E)|\le \sqrt N\left(\sum_x|\nu(x)|^2\right)^{1/2}
+ =\left(\sum_A|\widehat\nu(A)|^2\right)^{1/2}
+ \le p^{R^2/2}\frac{(Rp+(R-1)p\sqrt p)^{p/2}}{p!}.
+\]
+This proves the assertion.
+\end{proof}
+
+The event that we want to use has a particularly simple probability under the uniform law.
+
+\begin{theorem}
+For uniform and independent $\sigma,\tau$, with $\tau(0)=0$, the probability of agreement with $P_1$ through slope $R+1$ differs from $(1-1/p)^{R+1}$ by at most the bound in Proposition~\ref{n:uniform}.
+\end{theorem}
+\begin{proof}
+For a uniformly random $R\times R$ matrix, the probability that
+all leading principal determinants are nonzero equals $(1-1/p)^R$.
+Given an invertible previous block and both new off-diagonal vectors,
+exactly one value of the new diagonal entry makes the Schur complement
+zero. Multiply by the independent phase probability $1-1/p$ and use
+the initial interval criterion of Theorem~\ref{n:agree}.
+
+For the asymptotic assertion in Theorem~\ref{n:thC}, use $p!\ge(p/e)^p$. The logarithm of the error bound is at most
+\[
+ \frac{R^2}2\log p+p+\frac p2\log\left(\frac Rp+\frac{R-1}{\sqrt p}\right).
+\]
+For $R\le c\sqrt{p\log\log p/\log p}$ this is bounded above by
+\[
+ \left(\frac{c^2}{2}-\frac14\right)p\log\log p
+ +\frac p4\log\log\log p+O_c(p).
+\]
+The leading coefficient is strictly negative. Thus the error decays faster than any fixed inverse power of $p$, as claimed.
+\end{proof}
+
+For the first test alone we can dispense with the norm estimate altogether.
+
+\begin{corollary}
+The probability that the two smallest slopes are both $1$ is
+\[
+ (1-1/p)^2\left(1-\frac{\operatorname{per}(F_p)}{p!}\right)
+\]
+for the uniform choices above.
+\end{corollary}
+\begin{proof}
+For $R=1$ all nonzero frequencies give the same permanent by row
+permutation. Thus
+$\Pr(\delta_1=0)=(1+(p-1)\operatorname{per}(F_p)/p!)/p$,
+the spread identity of \cite{n:GL}. Apply the independent phase test.
+\end{proof}
+
+\section{A complete census at seven}\label{n:census}
+
+We first give the reductions that allow a small computation to count
+all matrices, including permutations with nontrivial stabilizers.
+
+\begin{lemma}\label{n:aff}
+The distribution of the Newton polygon over normalized phases is
+constant on every orbit of permutations under pre- and post-composition
+by invertible affine maps of $\F_p$.
+\end{lemma}
+\begin{proof}
+Reindex both rows and columns by $i\mapsto ai+b$, apply the
+cyclotomic automorphism $\zeta\mapsto\zeta^c$, and conjugate by the
+diagonal with entries $\zeta^{di}$, where $a,c\ne0$. This replaces
+$\sigma(j)$ by $ca\sigma(aj+b)+d$ and the phase by
+\[
+ c\tau(aj+b)+cb\sigma(aj+b)-dj
+\]
+up to subtraction of its value at zero. The latter operation scales
+the matrix by a root of unity. Each operation preserves the slopes,
+using uniqueness of the prime above $p$ for the Galois action.
+The phase transformation is bijective modulo constants and hence on
+normalized representatives. The parameters realize all the stated maps.
+\end{proof}
+
+For a function $s$ taking different values at $0$ and $1$ let
+$N(s)=(s-s(0))/(s(1)-s(0))$. In the set of $(p-2)!$ permutations
+with $\sigma(0)=0,\sigma(1)=1$, form the set of distinct functions
+\[
+ \mathcal O_\sigma
+ =\{ N(\sigma(a\,\cdot+b)): a\ne0,\ b\in\F_p\}.
+\]
+Each representative is weighted by $p(p-1)\#\mathcal O_\sigma$.
+Indeed normalization has fibers of size $p(p-1)$ and the sets
+$\mathcal O_\sigma$ are exactly the parts of the affine orbits
+in the normalized permutation set. This avoids division by any assumed
+generic orbit size.
+
+At $7$ there are only $7$ such orbits. Table~\ref{n:seven} gives the distribution with all multiplicities restored. Before going into the details, let us draw the part of the picture between the first two bounds. By symmetry we need only go up to $k=3$.
+
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(385,148)
+\small
+\color{black!17}
+\multiput(22,16)(0,23){6}{\line(1,0){180}}
+\multiput(22,16)(60,0){4}{\line(0,1){115}}
+\color{black}
+\put(22,16){\vector(1,0){193}}
+\put(22,16){\vector(0,1){127}}
+\put(222,16){\makebox(0,0){$k$}}
+\put(22,5){\makebox(0,0){$0$}}
+\put(82,5){\makebox(0,0){$1$}}
+\put(142,5){\makebox(0,0){$2$}}
+\put(202,5){\makebox(0,0){$3$}}
+\put(12,39){\makebox(0,0){$1$}}
+\put(12,62){\makebox(0,0){$2$}}
+\put(12,85){\makebox(0,0){$3$}}
+\put(12,108){\makebox(0,0){$4$}}
+\put(12,131){\makebox(0,0){$5$}}
+\linethickness{1.15pt}
+\qbezier(22,16)(52,27.5)(82,39)
+\color{citeblue}
+\qbezier(82,39)(142,85)(202,131)
+\put(240,118){\line(1,0){23}}
+\put(272,118){\makebox(0,0)[l]{$(1,2,2)\quad P_2$}}
+\color{urlgreen}
+\qbezier(142,62)(172,96.5)(202,131)
+\put(240,91){\line(1,0){23}}
+\put(272,91){\makebox(0,0)[l]{$(1,1,3)$}}
+\color{violet}
+\qbezier(82,39)(142,73.5)(202,108)
+\put(240,64){\line(1,0){23}}
+\put(272,64){\makebox(0,0)[l]{$(1,3/2,3/2)$}}
+\color{linkred}
+\qbezier(82,39)(112,50.5)(142,62)
+\qbezier(142,62)(172,85)(202,108)
+\put(240,37){\line(1,0){23}}
+\put(272,37){\makebox(0,0)[l]{$(1,1,2)\quad P_1$}}
+\end{picture}
+\end{center}
+
+The two intermediate polygons are incomparable. At $k=2$ their heights in the order of the table are $2$ and $5/2$, whereas at $k=3$ they are $5$ and $4$. In particular there is no unique next polygon above $P_1$ in the whole family.
+
+\begin{table}[htb]
+\centering
+\caption{All normalized matrices for $p=7$. The triple $(a,b,c)$
+determines the full slope list $(a,b,c,3,6-c,6-b,6-a)$.}
+\label{n:seven}
+\begin{tabular}{cr}
+\toprule
+First three scaled slopes & Matrices\\
+\midrule
+$(1,1,2)$&$355\,770\,576$\\
+$(1,1,3)$&$88\,942\,644$\\
+$(1,3/2,3/2)$&$59\,295\,096$\\
+$(1,2,2)$&$63\,530\,460$\\
+$(1,2,3)$&$12\,878\,964$\\
+$(1,5/2,5/2)$&$518\,616$\\
+$(1,3,3)$&$1\,426\,194$\\
+$(3/2,3/2,2)$&$7\,433\,496$\\
+$(3/2,3/2,3)$&$1\,843\,968$\\
+$(5/3,5/3,5/3)$&$1\,037\,232$\\
+$(2,2,2)$&$86\,436$\\
+$(2,2,3)$&$169\,344$\\
+$(2,5/2,5/2)$&$12\,348$\\
+$(3,3,3)$&$5\,586$\\
+\midrule
+Total&$592\,950\,960$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}[Computational proof of Theorem~\ref{n:thD}]
+The full source is \hyperref[code:repro]{\texttt{newton\_census.cpp}}. For $p=7$ there are seven
+representatives. For each representative the program visits every one
+of the $7^6$ phase vectors, then weights the resulting frequency table
+as above. For each $1\le k\le3$ it sums the expansions of all principal
+minors of size $k$. Concretely, for a subset $I$ of size $k$ and a
+permutation $\rho$ of $I$ it adds $\operatorname{sgn}(\rho)$ to the
+histogram bin indexed by
+\[
+ h=\sum_{i\in I}\big(i\sigma(\rho(i))+\tau(i)\big)\ (p).
+\]
+Denote the signed counts by $d_0,\ldots,d_{p-1}$. Then
+\[
+ e_k=\sum_{j=0}^{p-1}d_j\zeta^j
+ =\sum_{i=0}^{p-2}q_i\pi^i,\qquad
+ q_i=\sum_{j=i}^{p-2}\binom ji(d_j-d_{p-1}).
+\]
+The first equality uses that $\rho$ permutes the column set $I$.
+The second uses the cyclotomic relation and $\zeta=1+\pi$.
+The valuations of distinct nonzero terms are distinct modulo $p-1$.
+Thus the minimum of $i+(p-1)v_p(q_i)$ gives the exact valuation, with
+zero coefficients ignored. Heights can be capped at $km$, since the
+chord between the endpoints already belongs to the convex hull.
+Reflect by the symmetry formula of Section~\ref{prime} and compute the lower convex hull by
+integer cross products. This yields Table~\ref{n:seven}.
+
+For clarity, there are at most $7\cdot6\cdot5=210$ signed terms in any
+bin calculation, and $|q_i|\le 6\cdot10\cdot420$. The binomial
+coefficients in this estimate have top index at most five. No
+floating point decisions enter. The same program recovers the four
+counts $50\,000,22\,500,2\,000,500$ at $p=5$ and all four inversion
+counts at $p=7$ in \cite{ct}. The last row agrees with the previously
+computed supersingular count in that article.
+\end{proof}
+
+\subsection*{An independent test for the least polygon}
+
+The leading moment test counts the smallest polygon without enumerating
+phases. For a permutation $s$ and an output change $s\mapsto us+v$,
+$u\ne0$, the first $r$ rows of $B_r$ undergo triangular operations
+with diagonal $u,u^2,\ldots,u^r$. Constant terms contribute zero.
+Thus output normalization alone divides the permutation count by
+$p(p-1)$. Denote by $L_p$ the number of normalized permutations passing
+all $m-1$ tests. By Theorem~\ref{n:thA} the complete number of matrices
+attaining $P_1$ is
+\[
+                    p^{p-1}(p-1)^2L_p .
+\]
+Two independent enumerations, one using factorial indices and one in lexicographic order, give the following values. They also agree on the number of permutations failing for the first time at each pivot.
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+$p$ & $(p-2)!$ & $L_p$\\
+\midrule
+$5$ & $6$ & $5$\\
+$7$ & $120$ & $84$\\
+$11$ & $362\,880$ & $246\,070$\\
+$13$ & $39\,916\,800$ & $26\,567\,398$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $p=7$ the result independently gives the first row in
+Table~\ref{n:seven}. For $p=11,13$ this test determines the analogous count.
+
+\subsection*{The complementary count for the second polygon}
+The file \hyperref[code:repro]{\texttt{newton2\_offset.cpp}} tests the $T\ne0$ branch. Affine normalization preserves the vanishing of every $\delta_r$ by triangular operations, and the transformation in Lemma~\ref{n:aff} rescales $T$ since constants, $j$ and $\sigma(j)$ all sum to zero. Filter the normalized permutations by singularity of all leading squares and apply Theorem~\ref{n:offset} once per affine orbit with the weights above. The numbers of surviving normalized permutations are $1,23,2328$ at $p=7,11,13$, respectively, giving $1,3,26$ orbits. The counts of matrices with $T\ne0$ and polygon $P_2$ are zero at $7,11$ and $4\,835\,049\,039\,179\,633\,664$ at $13$. For example, at $13$ the permutation with values
+\[
+ (0,1,2,3,4,8,7,12,6,11,5,10,9)
+\]
+in the natural order of the field gives $16\,914\,992\,230\,656$ such phases. Its normalized orbit has $78$ elements.
+
+For speed, the quadratic calculation tabulates the value distributions by rank and square class of the determinant of the nonsingular part. To justify this reduction, scale each nonzero coefficient to $1$ or a fixed nonsquare $a$. Any pair $a,a$ is equivalent to $1,1$, since one can write $a=x^2+y^2$ by intersecting the sets of squares and $a$ minus squares, each of size $(p+1)/2$. The orthogonal columns $(x,y)$ and $(-y,x)$ give the desired change of basis. The code uses signed 128-bit integers for the projective sum and weighted totals. At the tested primes the absolute contribution before division is bounded by $2p^{3n+p}$ from the number of terms, the weight bound and the size of the phase space. The complete family size $p!\,p^{p-1}$ is also below $2^{127}$.
+
+\subsection*{Full counts for the second polygon}
+For a rank profile record in row $i$ the pivot column $j_i$, taking $j_i=0$ if the row is empty. The integer $\sum_{i=1}^n j_i(n+1)^{i-1}$ encodes the profile. Row and column elimination give identical multiplicities for $2,4,41,158$ distinct profiles at $5,7,11,13$, respectively. Applying Theorem~\ref{n:profilecount} with these multiplicities and the factor $p(p-1)$, then adding the complementary counts, gives the following table.
+\begin{center}
+\small
+\begin{tabular}{@{}rrr@{}}
+\toprule
+$p$ & Matrices with $P_2$ and $T=0$ & All matrices with $P_2$\\
+\midrule
+$7$ & $63\,530\,460$ & $63\,530\,460$\\
+$11$ & $64\,138\,838\,079\,822\,000$ & $64\,138\,838\,079\,822\,000$\\
+$13$ & $7\,466\,201\,917\,706\,884\,401\,504$ & $7\,471\,036\,966\,746\,064\,035\,168$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first line agrees with the independent exhaustive census. In \hyperref[code:repro]{\texttt{newton2\_trace.py}} four nonzero-sum phases per surviving affine representative give 456 further residue checks by Newton identities in the integral cyclic group algebra. These are checks on the formula, separate from the exact count.
+
+\section{Two sharp polygons in every finite field}\label{n:general}
+
+Take a prime $p$, $q=p^f$, $t=f(p-1)$, and identify $\F_q$
+with $V_0=\F_p^f$ by a basis. For any perfect bilinear form
+on $V_0$, any permutation of the columns and any column phases in
+$\mu_p$, we can absorb the bilinear form into the permutation to obtain
+\[
+ H_{xy}=\zeta^{x\cdot\sigma(y)+\tau(y)},\qquad
+ T=\sum_y\tau(y),\qquad \tau(0)=0 .
+\]
+The slope scale remains $w(\zeta-1)=1$, so $w(q)=t$.
+We use the degree filtration of the generalized Reed--Muller codes
+\cite{n:RM}. Below we derive the needed duality and basis facts
+directly. Set
+\[
+ \mathcal I=\{0,\ldots,p-1\}^f,\ |\alpha|=\sum_i\alpha_i,\ 
+ l_r=\#\{\alpha\in\mathcal I:|\alpha|=r\},\ 
+ K_r=\sum_{j=0}^r l_j,\quad R=[(t-1)/2].
+\]
+Let $h(k)$ be the sum of the $k$ smallest weights $|\alpha|$, with
+multiplicity. The multiset is symmetric about $t/2$. To specify the two polygons, prescribe heights at integer abscissae and take the
+lower convex hull, with heights $0,qt/2$ at the two endpoints.
+\begin{itemize}
+\item For $P_1(q)$ use $h(k)+1$ for $1\le k<q$.
+\item For $P_2(q)$ add a further one at $K_1\le k\le q-K_1$.
+\end{itemize}
+For $t\ge3$ these prescriptions are convex except that at $t=3$
+the single raised middle point lies above its interpolating segment
+in the second prescription. Indeed $P_1(q)$ replaces the two extreme
+weights $0,t$ by $1,t-1$, and $P_2(q)$ also replaces one $1,t-1$
+pair by $2,t-2$ for $t\ge4$. For $t=3$ the extra replacement is
+by $3/2,3/2$. At $t\le2$ the shapes coincide and are straight.
+
+Order $\mathcal I$ by degree, then in any fixed order within a degree.
+Write
+\[
+ B^{(r)}=\left(\sum_{y\in V_0}\sigma(y)^\alpha y^\beta\right)_
+      {1\le|\alpha|,|\beta|\le r},\qquad \delta^{(r)}=\det B^{(r)},
+ \quad c_r'=\prod_{1\le|\beta|\le r}\prod_i\beta_i!.
+\]
+The exponents with degree zero are excluded on both axes. We use
+this same convention for the columns $X^{(r)},Y^{(r)}$ of phase
+moments, pairing $\tau$ with $y^\beta,\sigma(y)^\alpha$, respectively.
+
+\begin{theorem}\label{n:gencrit}
+Suppose $t\ge3$. All polygons are at least $P_1(q)$ and equality
+is equivalent to
+\[
+                 T\prod_{r=1}^R\delta^{(r)}\ne0 .
+\]
+For each permutation passing the determinant tests the count is
+$(p-1)p^{q-2}$. On $T=0$ the bound is $P_2(q)$, with equality
+exactly when $\delta^{(1)}\ne0$ and
+\[
+ \det\begin{pmatrix}Q(\tau)&(X^{(r)})^t\\
+             Y^{(r)}&B^{(r)}\end{pmatrix}\ne0
+              \qquad(2\le r\le R),
+ \quad
+ Q(\tau)=
+ \begin{cases}
+  \tfrac12\sum_y\tau(y)^2 &p>2,\\
+  \#\{y:\tau(y)=1\}/2\ (2) &p=2 .
+ \end{cases}
+\]
+In the remaining cases $t\le2$ every matrix has the straight polygon.
+\end{theorem}
+
+\begin{proof}
+Take the tensor product of $f$ copies of the binomial basis of Section~\ref{prime}. Since
+$\zeta^{x\cdot z}=\prod_i(1+\pi u_{z_i})^{x_i}$, the weights are
+now $|\alpha|$ and
+\[
+ W_{\alpha\beta}=
+ \sum_y\left(\prod_i u_{\sigma(y)_i}^{\alpha_i}\right)
+   \zeta^{\tau(y)}\prod_i\binom{y_i}{\beta_i}.
+\]
+The first bound and its equality criterion follow from Theorem~\ref{groupcriterion}. Indeed the digit weights of Lemma~\ref{weights} are all $1$ and the ordinary binomial functions and powers span the same degree spaces. In the present factorization only the columns of the reduced moment matrix are in the binomial basis. Thus the residue at $k=K_r$ is $T\delta^{(r)}/c_r'$ after dividing by $\pi^{h(k)+1}$, as in Lemma~\ref{n:leading}.
+
+Now take $t\ge3$ and $T=0$. Then $W_{00}/\pi^2$ reduces to $Q(\tau)$. In odd
+characteristic use $w(q)=t\ge3$ and $w(p)\ge2$ in the binomial
+expansion. In characteristic two use $\pi=-2$ and
+$W_{00}=q-2\#\{y:\tau(y)=1\}$. Every principal determinant with
+zero included and all weights below $t$ now has the two factors of
+$\pi$ from the zero row and column. This proves $w(e_k)\ge h(k)+2$
+from $K_1$ through the midpoint. Indeed omitting zero costs at least two units of weight there, and a set within one unit of the minimum has maximum weight at most $[t/2]+1<t$. At $k=f$ the only subset contributing
+to height $f$ consists of all linear monomials, giving $\delta^{(1)}$.
+
+The remaining lower-half strict vertices have $k=K_r$, $2\le r\le R$,
+so $t\ge5$. Omitting zero costs at least $r+1\ge3$. A subset within
+two units of minimum has maximum weight at most $r+2<t$.
+Consequently only the minimum subset contributes to the second
+residue. After dividing row and column zero by $\pi$, the border
+entries reduce to the stated moments, with the same binomial change
+on the columns. For clarity, the constant part of each binomial
+column sum is divisible by $p$ when $p$ is odd. For $p=2$ it equals
+$2^{f-|\beta|}$ and is divisible by four. For the other border,
+the first derivative of the product of the $u$-powers in odd
+characteristic has total degree at most $r+1<t$, hence its sum
+vanishes modulo $p$. At $p=2$ we have $u_0=0,u_1=1$ exactly and
+the constant part is again divisible by four. This proves the
+bordered test. The exceptional midpoint for $t=3$ needs no extra
+test since $k=f$ and its reflection determine the middle segment.
+\end{proof}
+
+\section{Counting phases by degree}
+
+The flags used in prime order now grow by whole blocks. For instance in dimension $2$ the first block consists of $x_1,x_2$, followed in odd characteristic by $x_1^2,x_1x_2,x_2^2$. A missing pivot inside a block no longer matters by itself. What counts is the rank at the end of the block.
+
+On the space of
+$\F_p$-valued functions use
+$V=\mathbf1^\perp/\langle\mathbf1\rangle$ as before. The form $Q$
+in Theorem~\ref{n:gencrit} descends to $V$, with polar form the dot
+product. For the binary assertion use the weight of the symmetric
+difference and $4\mid q$. Put $U_r,W'_r$ equal to the spans in
+$V$ of the two lists of monomials indexed by degrees $1$ through
+$r$. They have dimension $K_r-1$ by successive polynomial
+interpolation. Both are totally singular for $Q$ when $r\le R$.
+Indeed all pairings vanish by the degree test, and binary monomials
+of degree at most $R$ have weight divisible by four.
+
+The incidence term in the next formula has a simple meaning. At final deficiency $1$ the two unpaired vectors can now span a plane. If they span the same line, the two nonvanishing conditions on the phase are identical, so we must count them just once. The intersection dimension is easy to compute directly. If $C$ is the evaluation matrix with columns $1$, $y^\alpha$ and $\sigma(y)^\alpha$ for $1\le|\alpha|\le R$, we have
+\[
+             \dim(U_R\cap W'_R)=2K_R-1-\operatorname{rank} C,
+\]
+since the column span of $C$ modulo constants is precisely $U_R+W'_R$.
+
+\begin{theorem}\label{n:blockcount}
+For $t\ge3$ set $d_r=K_r-1-\operatorname{rank} B^{(r)}$. If $d_1>0$
+or any $d_r>1$ for $1\le r\le R$, the count attaining $P_2(q)$
+on $T=0$ is zero. Otherwise let $M$ be the rank profile matrix of
+$B^{(R)}$, and put
+\[
+ \begin{aligned}
+ a&=\#\{\text{pivots of }M\text{ with different row and column degrees}\}\\
+ &\hspace{1cm}+2d_R-\dim(U_R\cap W'_R),\\
+ J&=\{r:2\le r\le R,\ d_r=0\},\qquad D=q-2K_R .
+ \end{aligned}
+\]
+For $r\in J$ define
+\[
+ \rho_r=
+ \begin{cases}
+ \tfrac12(1-2^{-D/2})&r=R,\ p=2,\\
+ 1-p^{-1}+p^{-1-l_{r+1}}&r+1\in J,\\
+ 1-p^{-1}&\text{otherwise}.
+ \end{cases}
+\]
+The number of normalized phases in question is exactly
+\[
+               p^{q-2}(1-p^{-1})^a\prod_{r\in J}\rho_r
+\]
+with the empty product interpreted as $1$.
+\end{theorem}
+\begin{proof}
+The initial exclusions follow from Theorem~\ref{n:gencrit} by the
+rank of a border. Perform the flag-compatible elimination in
+Section~\ref{n:profile}. Every pivot gives an orthogonal hyperbolic
+plane and all globally unmatched vectors are perpendicular to these
+planes. When $d_R=1$, the unmatched row and column span either one
+or two independent directions, determined by their intersection.
+Indeed a common vector belongs to both radicals of the cross-pairing
+by total singularity. Their joint span is totally singular, so each
+independent direction can be completed to a hyperbolic plane.
+Explicitly choose a dual by the nondegenerate dot product, with
+pairings zero against the other directions, and subtract its
+$Q$-value times its partner to make it singular. Split off the
+plane and repeat.
+
+At any deficient degree the bordered determinant tests precisely the
+two unmatched pairings for nonvanishing. A pivot between different
+degrees therefore constrains one coordinate from the earlier degree
+until the later one enters. Each globally unmatched direction gives
+one further constraint. This proves the factor $(1-p^{-1})^a$ as
+in Theorem~\ref{n:profilecount}. Conditional on the constraints,
+the contribution of each such plane to $Q$ is uniform since the
+other coordinate is free. All planes remain independent.
+
+At a full degree $r\in J$ the Schur complement requires the sum of
+$Q$ on the orthogonal complement of the active planes to be nonzero.
+This works in both characteristics since $Q(xu+yw)=xy$ on a
+hyperbolic pair. Process these tests downwards. If degree $r+1$ is deficient and there is a later full degree $s$, take the first such $s$. Between $r$ and $s$ at least one pivot crosses two degrees. Its constrained plane is available at $r$ and has not entered any later full test. If there is no later full degree, an unmatched direction at $R$ supplies such a plane. In both cases the independent uniform contribution gives $1-p^{-1}$.
+If $r+1\in J$, add $l_{r+1}$ unrestricted planes to a nonzero sum.
+For $l$ planes a prescribed nonzero value of $x\cdot y$ has
+$(p^l-1)p^{l-1}$ preimages, by choosing $x\ne0$ first. This gives
+the second line of the formula.
+
+It remains to start at $R\in J$. The residual dimension is $D$.
+For odd $p$ it is odd and the proportion of nonzeros is $1-p^{-1}$.
+Indeed diagonalize the nonsingular form. In the additive character
+sum for zero, scaling by a nonsquare negates each one-dimensional
+nontrivial quadratic Gauss sum by counting square roots, so the
+nontrivial frequencies cancel in odd dimension. In characteristic
+two the signed sum on $V$ is
+\[
+ \sum_{v\in V}(-1)^{Q(v)}
+   =\tfrac12Re(1+\mathrm i)^q
+   =2^{(q-2)/2}
+\]
+since $8\mid q$. Each removed hyperbolic plane contributes a factor
+two, leaving $2^{D/2}$ and the stated first line, even at $D=0$.
+The empty set of tests contributes one.
+\end{proof}
+
+We still have to exhibit permutations attaining the two bounds. For this it is useful to go back to the multiplicative group of the field.
+
+\begin{corollary}\label{n:blocksharp}
+Both bounds are sharp for every $q$. Inversion fixing zero attains
+the first for every $T\ne0$ when $t\ge3$. It attains the second
+on $T=0$ for some phase except when $p=2$ and $f\ge5$ is odd.
+In that case interchanging two suitable nonzero outputs of inversion gives a permutation attaining the second bound for some phase on $T=0$.
+\end{corollary}
+\begin{proof}
+After scalar extension to $\F_q$, the reduced polynomials of
+degree at most $r$ have basis $x^a$ for $0\le a<q$ with base-$p$
+digit sum at most $r$. Indeed each Frobenius power is linear in the
+chosen coordinates, and independence and cardinality give equality.
+Modulo constants the cross-pairing of inversion is $-I$ in these
+bases, by summing over the nonzero field elements. This proves the
+first assertion and leaves no constraints or deficient degrees in
+Theorem~\ref{n:blockcount}. Its only possible vanishing factor is at
+$R\in J$ with $p=2,D=0$, precisely the stated exception.
+
+For this exception choose $z\in\F_q^\times-\{1\}$
+with $Tr(z+z^{-1})=0$. Such a $z$ exists, since
+otherwise the trace function on the multiplicative group would
+equal $\sum_{a=1}^{q-2}z^a$, taking value zero at one and one
+elsewhere. Its reduced expression has at most $2f<q-2$ terms,
+contrary to polynomial interpolation on that group.
+
+Interchange the outputs at $1,z$. This adds a rank-one matrix to
+each cross-pairing, and the determinant lemma gives the new determinant
+in the power bases as
+\[
+ 1+\sum_{1\le s_2(a)\le r,\ 1\le a\le q-2}(z^a+z^{-a}),
+\]
+where $s_2$ denotes binary weight. It equals one for $r=1$. At
+$r=R$ the two sums together run over all exponents $1,\ldots,q-2$,
+since complementary exponents have weights adding to the odd number
+$f$. The determinant is therefore zero and $d_R=1$. All nullities
+are at most one, and the product of Theorem~\ref{n:blockcount} is
+positive.
+\end{proof}
+
+\subsection*{The other phase cosets}
+
+For $t\ge3$, define $\Delta_k$ for $K_1\le k\le[q/2]$
+by summing the determinants of the reduced matrices $W_{S,S}$
+with row and column zero deleted, over all minimum weight $k$-subsets
+$S$. Here reduction is modulo $\pi$, so no phases enter. In particular
+$\Delta_{K_r}=\delta^{(r)}/c'_r$. Sums are needed inside a block
+because the minimum subset need not be unique.
+
+\begin{proposition}\label{n:blockoff}
+For $T\ne0$, attaining $P_2(q)$ requires every $\Delta_k$ above to vanish. Under this assumption equality holds if and only if the conditions
+\[
+  \frac{e_f}{\pi^f}\ne0\ (\pi),\qquad
+  \frac{e_{K_r}}{\pi^{h(K_r)+2}}\ne0\ (\pi)\qquad(2\le r\le R)
+\]
+hold. The residues are polynomial functions of degrees at most one and two,
+respectively, of the free phases over $\F_p$. The count is
+therefore reducible to at most $(p^{R+1}-1)/(p-1)$ individual
+quadratic zero counts.
+\end{proposition}
+\begin{proof}
+Repeat the expansion in Theorem~\ref{n:gencrit} at any $k$ in this interval. Omitting zero costs at least two, so summing over the minimum sets gives $e_k/\pi^{h(k)+1}=T\Delta_k\ (\pi)$. The required integer height is
+$h(k)+2$, also at the exceptional midpoint for $t=3$. Once these
+residues vanish the bound holds, and the specified vertices are
+necessary and sufficient by reflection.
+
+For the degree assertion, expand by principal minors of the original
+matrix with phases removed. Each minor of size $k$ has valuation at
+least $h(k)$ by the tensor factorization and Cauchy--Binet. Its
+phase multiplier is $\prod_{y\in I}(1+z_y)$ for the index set $I$,
+where $z_y=\zeta^{\tau(y)}-1$. Thus
+$e_k/\pi^{h(k)}$ is an integral multiaffine polynomial in $z_y$.
+Its constant coefficient has valuation at least one, and at least
+two for the indices $K_r$ under the vanishing assumption.
+For these latter indices the coefficients of $z_y$, $y\ne0$, also
+have valuation at least one by evaluating at the single phase
+$\tau(y)=1$ with all others zero. Since $z_y/\pi=\tau(y)\ (\pi)$,
+the asserted degrees follow, including in characteristic two.
+Apply the projective summation of Theorem~\ref{n:offset} to this
+list together with $T$, in $q-1$ free coordinates. In characteristic
+two square terms are linear, and each nonzero mixed term can be
+split off as a hyperbolic pair by adding linear forms in the other
+variables to its two coordinates. Recursing gives the zero counts.
+\end{proof}
+
+\section{The elementary abelian group of order eight}\label{n:eight}
+
+We return to order $8$, this time with $F_2\otimes F_2\otimes F_2$. The three digits here have weight $1$. The cyclic case had weights $1,3,8$ in Section~\ref{cyc2}. There is only one degree block to inspect, so a count of the possible ranks should suffice. The point to watch is that on one of the two phase cosets we need the relative position of two lines.
+
+Take $V_0=\F_2^3$ and put $B=\sum_y\sigma(y)y^t$. Up to a translation of the outputs we may suppose that $\sigma(0)=0$. This translation leaves $B$ unchanged since $\sum_y y=0$. In the following computation $s_2(B)$ denotes the sum of the three principal minors of order $2$.
+
+\begin{lemma}\label{eightres}
+At $q=8$ the two coefficients which determine contact with $P_1(8)$ and $P_2(8)$ satisfy
+\[
+ \frac{e_4}{\pi^4}=T\det B\ (2),\qquad
+ \frac{e_3}{\pi^3}=\det B+T s_2(B)\ (2)
+\]
+with $\pi=-2$. In particular $P_2(8)$ occurs precisely when the first residue vanishes and the second is $1$.
+\end{lemma}
+\begin{proof}
+The first identity is the degree one test of Theorem~\ref{n:gencrit}. For $k=3$ the minimum weight is $2$, from the constant and two linear monomials. Each such choice contributes $T$ times the corresponding principal minor of $B$ after division by $\pi^3$. Among the choices of weight $3$ the only one omitting the constant consists of all three linear monomials and contributes $\det B$. Those containing the constant have maximum degree $2$ and give zero in the residue.
+
+The slopes of $P_1(8)$ and $P_2(8)$ are, respectively,
+\[
+ (1,1,1,1,2,2,2,2),\qquad (1,1,1,3/2,3/2,2,2,2).
+\]
+Thus $P_2(8)$ requires height $3$ at $3$ and coefficient valuation at least $5$ at $4$. Reflection gives the remaining conditions.
+\end{proof}
+
+We can count the ranks by looking at the linear functions which remain linear after composition with $\sigma$.
+
+\begin{proposition}\label{eightcount}
+For the $7!$ permutations fixing zero the rank distribution of $B$ is
+\[
+ \begin{array}{c|rrrr}
+ \text{rank}&0&1&2&3\\ \hline
+ \text{permutations}&168&1176&2352&1344
+ \end{array}
+\]
+and precisely $1344$ of the rank $2$ matrices, counted with their multiplicities, satisfy $s_2(B)=1$.
+\end{proposition}
+\begin{proof}
+The affine functions on $\F_2^3$ form a $4$-dimensional space, perpendicular to itself for the dot product on the $8$ coordinates indexed by $\F_2^3$. Indeed the product of two affine functions has degree at most $2$. This space therefore equals its orthogonal complement.
+
+Now $a^t B=0$ means that $a\cdot\sigma$ is perpendicular to all three coordinates. It is also perpendicular to the constant function since $\sigma$ is a permutation. As it vanishes at $0$, it must be linear. The converse follows by the same orthogonality.
+
+Let $k=\dim\ker B^t$. For a fixed $j$-dimensional space of linear forms, count the permutations for which all these forms remain linear. Choose a basis. Its pullbacks can be any ordered list of $j$ independent forms. Each of the $2^j$ fibers must be mapped bijectively to its prescribed fiber, with zero fixed in the zero fiber. The number is therefore
+\[
+ N_j=\prod_{i=0}^{j-1}(8-2^i)\,(2^{3-j}-1)!\,
+                    \big((2^{3-j})!\big)^{2^j-1}.
+\]
+This gives $N_1=1008$, $N_2=336$ and $N_3=168$. If $a_k$ counts the permutations of nullity $k$, counting the lines and planes contained in the kernel gives
+\[
+ a_3=168,\qquad a_2+7a_3=7N_2,\qquad a_1+3a_2+7a_3=7N_1.
+\]
+Together with $\sum a_k=5040$ these are the announced multiplicities.
+
+For rank $2$ the adjugate is $uv^t$ with $u,v$ the nonzero right and left kernel vectors. The action $\sigma(y)\mapsto L\sigma(My)$ for invertible $L,M$ changes $B$ into $LBM^{-t}$. The pair of kernel lines is consequently uniform among the $7^2$ ordered pairs. For any fixed $u$ exactly $4$ choices of $v$ give
+\[
+                  s_2(B)=Tr(\operatorname{adj}B)=v^tu=1.
+\]
+Thus the required number is $2352\cdot4/7=1344$.
+\end{proof}
+
+The equality of this last number with the count in rank $3$ has a pleasant consequence.
+
+\begin{theorem}
+For $\sigma(0)=\tau(0)=0$ the three events
+\[
+ P_1(8),\qquad P_2(8)\ \text{with }T=0,\qquad
+ P_2(8)\ \text{with }T=1
+\]
+each occur $86\,016$ times among the $645\,120$ choices at order $8$.
+The three counts become $688\,128$ each when only $\tau(0)=0$ is imposed.
+\end{theorem}
+\begin{proof}
+Each value of $T$ occurs for $64$ phases. In rank $3$ we obtain $P_1(8)$ for $T=1$ and $P_2(8)$ for $T=0$. For $T=1$ the second polygon requires rank $2$ and $s_2(B)=1$. Thus each event has count $64\cdot1344$, by Lemma~\ref{eightres} and Proposition~\ref{eightcount}. Restoring the translated permutations multiplies all counts by $8$.
+\end{proof}
+
+The power trace calculation in the \hyperref[code:repro]{accompanying programs} gives a direct check on all $645\,120$ cases. At order $32$ the same comparison can be made for inversion and the $20$ admissible interchanges described in Corollary~\ref{n:blocksharp}, using sampled phases there.
+
+\section{Random permutations over finite fields}\label{n:grow}
+
+For a uniform permutation of $\F_p^f$ we would like to know when the moment matrix $B^{(r)}$ behaves like a uniform matrix over $\F_p$. Write
+\[
+ d=K_r-1,\qquad
+ b_p=1-\cos(\pi/p),\qquad \varepsilon=p^{-r/(p-1)}
+\]
+for $1\le r\le R$. Here $\pi$ in the cosine is the usual circle constant. Let $D_r$ be the total variation distance between the two laws, namely the largest difference of probabilities in absolute value over all events in $M_d(\F_p)$.
+
+\begin{proposition}\label{probblocks}
+For a uniform choice of $\sigma,\tau$, with $\tau(0)=0$, the probability of agreement with $P_1(q)$ up to and including slope $K_r$ differs from
+\[
+              (1-p^{-1})\prod_{j=1}^r\prod_{i=1}^{l_j}(1-p^{-i})
+\]
+by at most $D_r$.
+\end{proposition}
+\begin{proof}
+By the strict vertices in Theorem~\ref{n:gencrit} we need $T\ne0$ and all the leading degree blocks through $r$ to be invertible. The phase contributes the first factor, independently of the permutation. In a uniform matrix, given an invertible previous block and the two new rectangular blocks, the Schur complement is uniform of size $l_j$. Choosing its columns successively gives the product over $i$. Replacing the uniform law by the actual one costs at most $D_r$.
+\end{proof}
+
+There are two ways to estimate this distance. Let us first keep the characteristic fixed. The following argument uses only switches of pairs of images.
+
+\begin{theorem}\label{n:blocklaw}
+If $q\varepsilon\ge16$, then
+\[
+ D_r\le p^{d^2/2}\exp(-b_pq\varepsilon^2/32).
+\]
+For each fixed prime $p$ there exist $0<\alpha<1/2$ and $c_p>0$ such that $D_r\le\exp(-c_pq^{1-2\alpha})$ for $1\le r\le\alpha t$ and all sufficiently large $f$.
+\end{theorem}
+\begin{proof}
+A nonzero reduced polynomial of total degree at most $r$ is nonzero
+at a fraction at least $\varepsilon$ of $V_0$. Indeed take the leading
+coefficient in the last variable, of degree in that variable $a$
+for the original polynomial. On every fiber with this coefficient
+nonzero the nonvanishing fraction is at least $1-a/p$.
+Apply induction to the leading coefficient, of total degree at most
+$r-a$, and use $1-a/p\ge p^{-a/(p-1)}$ by log concavity.
+
+A nontrivial frequency for the matrix gives a phase
+$\sum_x F(x,\sigma(x))$ with $F$ of degrees at most $r$ in each
+block, and only mixed monomials. Some coefficient of a nonconstant
+monomial in the second block is nonconstant as a function of $x$.
+For any target that coefficient takes a different value on at least
+$q\varepsilon$ rows. Greedily choose
+$m_0=[q\varepsilon/8]$ disjoint pairs of rows $(x,x')$
+on which it differs. Indeed before each choice fewer than
+$q\varepsilon/4$ rows have been removed. For each pair
+$g(y)=F(x,y)-F(x',y)$ is nonconstant, so for each fixed $y$ at
+least $q\varepsilon$ outputs $y'$ have $g(y')\ne g(y)$.
+
+Expose the unordered image pairs of a random permutation in order.
+Conditional on the pairs and the remaining assignment the two
+orientations at each pair are independent fair choices. Averaging
+over orientations gives a factor of modulus at most $\cos(\pi/p)$
+if the two $g$-values differ and one otherwise, by taking the mean
+of two $p$th roots of unity. During exposure the conditional
+probability of different values is at least $\varepsilon/2$, since
+fewer than $q\varepsilon/4$ outputs have previously been used. Thus
+the expected product of the modulus bounds is at most
+\[
+ (1-b_p\varepsilon/2)^{m_0}
+ \le\exp(-b_p q\varepsilon^2/32),
+\]
+using $m_0\ge q\varepsilon/16$. Plancherel as in
+Proposition~\ref{n:uniform} proves the assertion about $D_r$.
+
+Finally choose $0<x<1$ small enough that
+$(1+x+\cdots+x^{p-1})^2<p$. Then choose $0<\alpha<1/2$ so small that
+\[
+       (1+x+\cdots+x^{p-1})^2 x^{-2\alpha(p-1)}
+           <p^{1-2\alpha}.
+\]
+The generating function gives $K_r\le x^{-r}(1+\cdots+x^{p-1})^f$,
+so $d^2=o(q^{1-2\alpha})$, while $q\varepsilon^2\ge q^{1-2\alpha}$.
+The first estimate now gives the second one.
+\end{proof}
+
+When $p$ grows, the switching estimate loses a factor through $b_p$. There is a simple way to avoid this loss. The one-variable estimate used in prime order can be applied along parallel lines, provided the degree is less than $p$.
+
+\begin{theorem}\label{both}
+For $1\le r\le R$ and $r<p$ we have
+\[
+ D_r\le p^{d^2/2}\frac{q^q}{q!}
+              \left(\frac rp+\frac{r-1}{\sqrt p}\right)^{q/2}.
+\]
+In particular, for all sufficiently large $p$ we have $D_r\le e^{-q/2}$ uniformly in the extension degree $f\ge1$ and in the range
+\[
+                1\le r\le \frac{\sqrt p}{32(\log p)^{1/(2f)}}
+\]
+whenever $r\le R$.
+\end{theorem}
+\begin{proof}
+A nontrivial frequency gives the matrix $M_{xy}=\zeta^{F(x,y)}$ as above. The polynomial $F$ has degree at most $r$ in each group of variables and only mixed terms. A nonzero polynomial in $f$ variables of total degree $a<p$ has at most $a p^{f-1}$ zeros. Indeed, separating the leading term of degree $b$ in the last variable leaves at most $(a-b)p^{f-2}$ exceptional fibers by induction, and at most $b$ roots in each other fiber.
+
+Fix $x$. Applying this observation to a coefficient of a $y$-monomial in $F$ which varies with $x$ shows that at most $rq/p$ rows $x'$ give $F(x',Y)=F(x,Y)$. For every other row, $g(Y)=F(x,Y)-F(x',Y)$ has degree $a$ with $1\le a\le r$. Its leading homogeneous part is nonzero at some vector $v$, by the same zero bound. On every line parallel to $v$ the polynomial $g$ has degree $a$. Applying the one-variable Weil bound on the $q/p$ lines gives
+\[
+       \left|\sum_y\zeta^{g(y)}\right|\le (r-1)q/\sqrt p.
+\]
+Thus $\|M\|^2\le q^2(r/p+(r-1)/\sqrt p)$. The permanent estimate and Plancherel in Proposition~\ref{n:uniform}, now with $q$ rows and $d^2$ coordinates, give the desired bound.
+
+For the last assertion use $d\le(r+1)^f\le(2r)^f$. In the given range we have
+\[
+ d^2\log p\le q\,16^{-2f},\qquad
+ \frac rp+\frac{r-1}{\sqrt p}\le \frac{1+p^{-1/2}}{32}.
+\]
+Since $q^q/q!\le e^q$, the logarithm of the bound divided by $q$ is at most
+\[
+ 1+\tfrac12\,16^{-2f}+\tfrac12\log\big((1+p^{-1/2})/32\big)<-1/2
+\]
+for all sufficiently large $p$.
+\end{proof}
+
+At $f=1$ Theorem~\ref{n:thC} gives a longer interval. For $f\ge\log\log p$, Theorem~\ref{both} allows $r$ to reach a fixed small multiple of $\sqrt p$.
+
+\subsection*{Further questions}
+
+The first question raised by the general case concerns the difference between individual and simultaneous attainment in Theorem~\ref{pointwise}.
+
+\begin{question}
+For which finite abelian $p$-groups $G$ is $P_1(G)$ attained by a single matrix? In particular, is this always the case for odd $p$?
+\end{question}
+
+The answer is positive for elementary abelian groups. At $p=2$ we have seen that $\Z_8$ fails while $\Z_8\times \Z_2$ and $\Z_8\times \Z_8$ work. The last two tests of Theorem~\ref{twocycles} suggest a more specific problem.
+
+\begin{question}
+How many minimal Newton polygons occur for $\Z_{2^a}$ with $a\ge4$? Can this number be bounded independently of $a$?
+\end{question}
+
+There is also a counting problem even when we know a permutation attaining the bound.
+In prime order, recall that $L_p$ counts permutations fixing $0,1$ with all $\delta_r\ne0$ for $1\le r\le m-1$. The proportion of matrices attaining the least polygon is $(1-1/p)L_p/(p-2)!$.
+
+\begin{question}
+Does $L_p/(p-2)!$ tend to $e^{-1/2}$ as $p$ tends to infinity through the primes?
+\end{question}
+
+In the uniform model the probability is $(1-1/p)^{m-1}$. But the whole moment matrix takes at most $p!$ values among the $p^{(m-1)^2}$ possible ones. Thus the determinant events themselves will have to be studied, since approximation in total variation fails at this scale.
+
+The second polygon raises a different question. At $7$ and $11$ it occurs only on the phase hyperplane. At $13$ there are examples outside it.
+
+\begin{question}
+For which primes $p\ge7$ can $P_2$ occur with $T\ne0$, and what proportion of its occurrences come from this case?
+\end{question}
+
+Beyond these two bounds, the next coefficient after a vanishing bordered determinant would be worth understanding. Already at $7$ this would give a way to approach the intermediate polygons without a census of all phases.
+
+\section*{Code and Reproducibility}
+\addcontentsline{toc}{section}{Code and Reproducibility}\label{code:repro}
+
+The \href{https://doi.org/10.5281/zenodo.25605101}{Zenodo archive}~\cite{newton:software}
+contains the source code and reference outputs. Run \texttt{sh check.sh} in the
+extracted directory with a C++17 compiler supporting 128-bit integers,
+Python~3.10 or later, NumPy and SymPy. This regenerates the CPU results and compares
+them with the archived outputs, including both CUDA tables. No GPU is required.
+
+The program \texttt{groups.py} checks the examples and counts in
+Sections~\ref{general}--\ref{cyc2}. In Section~\ref{n:census},
+\texttt{newton\_census.cpp} computes Table~\ref{n:seven} by principal minors and
+\texttt{newton\_trace\_check.cpp} recovers all fourteen rows by power traces.
+For $L_p$, compare \texttt{reference.cpp} with \texttt{moments.cu}.
+For the rank profiles, compare \texttt{rank\_cpu.cpp} with \texttt{rank\_gpu.cu}.
+The program \texttt{newton2\_offset.cpp} counts the $T\ne0$ branch for $P_2$.
+The script \texttt{strata.py} combines both branches, while
+\texttt{newton2\_trace.py} checks the residues.
+
+For Sections~\ref{n:general}--\ref{n:eight}, \texttt{spectra5.py} and \texttt{check\_newton.py}
+test the finite-field formulas. The latter checks all $645\,120$ cases with
+$\sigma(0)=\tau(0)=0$ at $q=8$ and samples phases at $q=32$.
+The README explains how to compare the numerical tables with the \LaTeX{}
+source using \texttt{verify\_tables.py}.
+
+\begin{thebibliography}{99}
+\addcontentsline{toc}{section}{References}
+
+\bibitem{n:Weil} K. Broughan, The Weil exponential sum bound, in \emph{Bounded Gaps Between Primes}, Appendix E, Cambridge University Press (2021), 502--515.
+
+\bibitem{ct} Claude F and Teo B, Arithmetic aspects of complex Hadamard matrices, \href{https://hexagonmath.org/pdf/2611.01151v1}{Hexagon 2611.01151v1} (2026).
+
+\bibitem{das} P. Das, The number of permutation polynomials of a given degree over a finite field, \emph{Finite Fields Appl.} \textbf{8} (2002), 478--490.
+
+\bibitem{n:RM} P. Delsarte, J.M. Goethals and F.J. MacWilliams, On generalized Reed--Muller codes and their relatives, \emph{Information and Control} \textbf{16} (1970), 403--442.
+
+\bibitem{n:DPS} J.-G. Dumas, C. Pernet and Z. Sultan, Fast computation of the rank profile matrix and the generalized Bruhat decomposition, \emph{J. Symbolic Comput.} \textbf{83} (2017), 187--210.
+
+\bibitem{n:GL} R.L. Graham and D.H. Lehmer, On the permanent of Schur's matrix, \emph{J. Austral. Math. Soc. Ser. A} \textbf{21} (1976), 487--497.
+
+\bibitem{kp} S. Konyagin and F. Pappalardi, Enumerating permutation polynomials over finite fields by degree II, \emph{Finite Fields Appl.} \textbf{12} (2006), 26--37.
+
+\bibitem{kw} M. K\"unzer and H. Weber, On the cyclotomic Dedekind embedding and the cyclic Wedderburn embedding, \emph{Algebr. Represent. Theory} \textbf{7} (2004), 211--259.
+
+\bibitem{n:Tao} T. Tao, An uncertainty principle for cyclic groups of prime order, \emph{Math. Res. Lett.} \textbf{12} (2005), 121--127.
+
+\bibitem{newton:software} T. Banica and S. Pineda Montoya,
+\emph{Code and reproducibility for Newton polygons of Fourier matrices of finite abelian groups},
+Zenodo (2026), \href{https://doi.org/10.5281/zenodo.25605101}{doi:10.5281/zenodo.25605101}.
+\end{thebibliography}
+\medskip
+\noindent{\small\textit{Email address:} \href{mailto:sapinedamoscience@gmail.com}{\texttt{sapinedamoscience@gmail.com}}}
+\end{document}
